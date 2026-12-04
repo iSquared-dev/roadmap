@@ -207,12 +207,13 @@ How we would approach it:
 - **Run in tandem:** for selected, frozen workloads, run a quantum approach (simulator and, where it makes sense, real hardware) alongside the classical one for a period, and compare result quality, cost, speed (including hardware queue time) and reproducibility.
 - **Apply where it helps:** adopt a quantum method only where that comparison shows a real benefit, and publish what we learn, including negative or inconclusive results.
 
-Possible pieces, if this goes ahead:
+Ideas we might explore (none of these have been designed):
 
-- **Quantum Engineering Studio:** building and compiling circuits for a chosen target, explicit approval before any real-hardware run, hardware job status and results, and reproducible experiment cards inside i2 sessions.
-- **Infie Portfolio Optimizer:** an opt-in research workflow that tries quantum methods for assigning tasks to agents and scheduling dependent work, with a strong classical solver kept as the production baseline and decision-maker.
-- **Quantum Benchmark Lab:** the same frozen workload run on classical solvers and real quantum hardware, measuring feasibility, solution quality, result distribution, queue-inclusive latency, hardware time, cost and reproducibility before any quantum recommendation is turned on.
-- **Clear labels and records:** every result says whether it ran on quantum hardware, a hybrid service, a simulator or classically, and hardware runs keep a redacted record of inputs, settings, cost, results and how they compared with the classical baseline.
+- **Quantum Engineering Studio:** maybe a space in the IDE to build circuits and try small quantum experiments, with approval before anything runs on real hardware.
+- **Infie Portfolio Optimizer:** maybe testing whether quantum methods could help Infie plan and schedule work, with a classical solver always kept as the baseline.
+- **Quantum Benchmark Lab:** maybe running the same task classically and on quantum hardware side by side, and publishing how they compare before recommending anything.
+
+Any result would be clearly labeled as coming from quantum hardware, a simulator or a classical computer.
 
 **Status:** idea only, not designed or scheduled. We want guidance from quantum computing experts before starting any of it, and quantum research will not be presented as a shipped or performance feature of the IDE. This direction may also interest grant makers and research partners.
 
