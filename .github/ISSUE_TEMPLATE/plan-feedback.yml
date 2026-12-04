@@ -1,0 +1,55 @@
+name: Plan feedback
+description: Comment on a specific part of the plan.
+title: "[Plan feedback]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reviewing the draft. Status is Draft v0.1, Dec 4, 2026. Nothing in the plan is final. Short, specific comments are the most useful.
+
+        The plan is [PLAN.md](https://github.com/iSquared-dev/roadmap/blob/main/PLAN.md). Please follow the [Code of Conduct](https://github.com/iSquared-dev/roadmap/blob/main/CODE_OF_CONDUCT.md).
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Which part of PLAN.md is this about?
+      options:
+        - "1. Summary"
+        - "2. Mission and principles"
+        - "3. What exists today"
+        - "4. Architecture and stack"
+        - "5. Guided mode"
+        - "6. Session lifecycle and the session completion form"
+        - "7. Learning pipeline"
+        - "8. Skills pack"
+        - "9. Bridge between Grok Bots and infie"
+        - "10. Models and cost strategy"
+        - "11. The editor question"
+        - "12. Phases and milestones"
+        - "13. Governance and organization"
+        - "14. Funding needs"
+        - "15. Risks"
+        - "16. Open questions"
+        - "17. What feedback we want"
+        - "18. How to respond"
+        - "More than one section"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Feedback
+      description: What should change, what is unclear, or what you think is wrong. Quote the sentence if you can, and say what you would do instead.
+      placeholder: Section 5 says approvals are scoped to one action. I would also require...
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Your background
+      description: Optional. What experience informs this comment? A sentence is enough. Leave this blank if you prefer.
+      placeholder: I have maintained an editor extension and reviewed its permission prompts.
+    validations:
+      required: false

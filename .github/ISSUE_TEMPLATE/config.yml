@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: General discussion
+    url: https://github.com/iSquared-dev/roadmap/discussions
+    about: Open conversation belongs in GitHub Discussions (Ideas, Q&A, and General). Use an issue for a specific comment on PLAN.md or a question you want tracked.

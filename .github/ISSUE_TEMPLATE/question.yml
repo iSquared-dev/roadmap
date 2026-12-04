@@ -1,0 +1,33 @@
+name: Question
+description: Ask a question about the plan that you want tracked as an issue.
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For open conversation, [GitHub Discussions](https://github.com/iSquared-dev/roadmap/discussions) is often a better fit, especially [Q&A](https://github.com/iSquared-dev/roadmap/discussions/categories/q-a). Use this form when you want the question tracked as an issue.
+
+        The plan is [PLAN.md](https://github.com/iSquared-dev/roadmap/blob/main/PLAN.md).
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: Optional. Section number and heading, if this is about a specific part of PLAN.md.
+      placeholder: "11. The editor question"
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do you want to know? Quote the sentence if one prompted the question.
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Your background
+      description: Optional. What experience informs the question? Leave this blank if you prefer.
+    validations:
+      required: false

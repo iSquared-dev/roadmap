@@ -1,0 +1,52 @@
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share an idea about the plan for infie or The iSquared Project. This repository is in the planning phase. Nothing in [PLAN.md](https://github.com/iSquared-dev/roadmap/blob/main/PLAN.md) is final, funded, shipped, or promised.
+
+        Please be specific. Short notes are welcome.
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      description: Which part of the plan does this idea respond to?
+      options:
+        - "1. Summary"
+        - "2. Mission and principles"
+        - "3. What exists today"
+        - "4. Architecture and stack"
+        - "5. Guided mode"
+        - "6. Session lifecycle and the session completion form"
+        - "7. Learning pipeline"
+        - "8. Skills pack"
+        - "9. Bridge between Grok Bots and infie"
+        - "10. Models and cost strategy"
+        - "11. The editor question"
+        - "12. Phases and milestones"
+        - "13. Governance and organization"
+        - "14. Funding needs"
+        - "15. Risks"
+        - "16. Open questions"
+        - "17. What feedback we want"
+        - "18. How to respond"
+        - "More than one section"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: What would you change or add, and why? Say what you would do instead if you disagree with the draft.
+      placeholder: In section 8 I would ship these five skills first, and leave the others out, because...
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Your background
+      description: Optional. What have you built, operated, taught, or reviewed that informs this idea?
+    validations:
+      required: false
