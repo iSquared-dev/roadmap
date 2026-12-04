@@ -1,6 +1,6 @@
 # The iSquared Project
 
-This repository holds the tentative public plan for **infie** and **The iSquared Project**, so experts and fellow programmers can comment on it in public.
+This repository holds the tentative public plan for **Infie** and **The iSquared Project**, so experts and fellow programmers can comment on it in public.
 
 **Status:** Planning phase, no code yet, feedback wanted. Draft v0.1, Dec 4, 2026. Nothing in the plan is final, funded, shipped, or promised. The plan describes an early prototype of the broader idea and does not claim adoption numbers.
 
@@ -8,9 +8,9 @@ This repository holds the tentative public plan for **infie** and **The iSquared
 
 The iSquared Project (i²) is an emerging open-source, public-benefit effort to build accessible, AI-assisted developer tooling that keeps users in control of their code, privacy, portability, and choice of model provider. It is led by its founder, David Grimsley. It is not a legal entity and is not claiming to be a nonprofit. Legal structure is undecided. Website: [https://isquared.dev](https://isquared.dev).
 
-## infie
+## Infie
 
-infie is the planned coordinator agent at the center of that tooling. It would help a person or a team inspect a project, explain it, plan work, gather evidence, and propose changes. It would not apply, merge, publish, or share anything without explicit human approval. The proposed direction is an editor-independent skills pack, MCP server, and ACP agent, on a swappable harness and swappable models. A published infie does not exist yet.
+Infie is the planned coordinator agent at the center of that tooling. Her primary job is helping developers manage their projects. With the right setup (proper context about the decisions the developer would make while they are AFK), she can act on the developer's behalf in complete mode. Approvals apply by default and in guided mode; in complete mode she acts within the decisions and permissions the developer has set up. The proposed direction is an editor-independent skills pack, MCP server, and ACP agent, on a swappable harness and swappable models. A published Infie does not exist yet.
 
 ## How to give feedback
 
@@ -48,7 +48,7 @@ The working draft is [PLAN.md](PLAN.md).
 6. [Session lifecycle and the session completion form](PLAN.md#6-session-lifecycle-and-the-session-completion-form)
 7. [Learning pipeline (design only)](PLAN.md#7-learning-pipeline-design-only)
 8. [Skills pack (first version)](PLAN.md#8-skills-pack-first-version)
-9. [Bridge between Grok Bots and infie](PLAN.md#9-bridge-between-grok-bots-and-infie)
+9. [Bridge between Grok Bots and Infie](PLAN.md#9-bridge-between-grok-bots-and-infie)
 10. [Models and cost strategy](PLAN.md#10-models-and-cost-strategy)
 11. [The editor question (open)](PLAN.md#11-the-editor-question-open)
 12. [Phases and milestones (all PROPOSED, dates not committed)](PLAN.md#12-phases-and-milestones-all-proposed-dates-not-committed)

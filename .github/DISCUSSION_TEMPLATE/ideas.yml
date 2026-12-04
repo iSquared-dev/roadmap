@@ -4,7 +4,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Share an idea about the plan for infie or The iSquared Project. This repository is in the planning phase. Nothing in [PLAN.md](https://github.com/iSquared-dev/roadmap/blob/main/PLAN.md) is final, funded, shipped, or promised.
+        Share an idea about the plan for Infie or The iSquared Project. This repository is in the planning phase. Nothing in [PLAN.md](https://github.com/iSquared-dev/roadmap/blob/main/PLAN.md) is final, funded, shipped, or promised.
 
         Please be specific. Short notes are welcome.
   - type: dropdown
@@ -21,7 +21,7 @@ body:
         - "6. Session lifecycle and the session completion form"
         - "7. Learning pipeline"
         - "8. Skills pack"
-        - "9. Bridge between Grok Bots and infie"
+        - "9. Bridge between Grok Bots and Infie"
         - "10. Models and cost strategy"
         - "11. The editor question"
         - "12. Phases and milestones"

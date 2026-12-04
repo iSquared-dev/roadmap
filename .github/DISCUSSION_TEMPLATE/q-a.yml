@@ -12,7 +12,7 @@ body:
     attributes:
       label: Section
       description: Optional. Section number and heading, if the question is about a specific part of PLAN.md.
-      placeholder: "9. Bridge between Grok Bots and infie"
+      placeholder: "9. Bridge between Grok Bots and Infie"
     validations:
       required: false
   - type: textarea

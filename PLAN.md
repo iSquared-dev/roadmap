@@ -1,15 +1,15 @@
-# infie and The iSquared Project: Tentative Plan v0.1 (for feedback)
+# Infie and The iSquared Project: Tentative Plan v0.1 (for feedback)
 
 **Status:** Draft v0.1, Dec 4, 2026 (US Eastern). Planning phase. Nothing here is final, funded, shipped or promised. This is a working draft that we want experts and fellow programmers to correct, challenge and improve. Please be blunt.
 
-Maintainer: David Grimsley (founder). Contact: partnerships@isquared.dev, grants@isquared.dev, or office@isquared.dev. How to respond is in [section 18](#18-how-to-respond).
+Maintainer: David Grimsley (founder).
 
 ## 1. Summary
 
 - **The iSquared Project** (i², site: isquared.dev) is an emerging open-source, public-benefit effort to build accessible, AI-assisted developer tooling that keeps users in control of their code, privacy, portability and choice of model provider.
-- **infie** is the coordinator agent at the center of that tooling. It helps a person (or a team) inspect a project, explain it, plan work, gather evidence, and propose changes. It never applies, merges, publishes or shares anything without explicit human approval.
+- **Infie** is the coordinator agent at the center of that tooling. Her primary job is helping developers manage their projects. With the right setup (proper context about the decisions the developer would make while they are AFK), Infie in complete mode can act on the developer's behalf. Approvals apply by default and in guided mode. In complete mode she acts within the decisions and permissions the developer has set up.
 - **The free-access model:** useful free access for open-source contributors is paid for with a structured **session completion form** at the end of each session. Paid users may skip the form and keep their work private by default. Any shared learning payload is previewed and explicitly approved by the user first. Raw conversations, secrets, credentials and repository contents never go into shared learning.
-- **Proposed technical direction:** build infie as an editor-independent **skills pack + MCP server + ACP agent**, on top of a swappable agent harness (Cline SDK first) and swappable models (cheap or local for most work, frontier models for hard planning). This keeps the editor question open.
+- **Proposed technical direction:** build Infie as an editor-independent **skills pack + MCP server + ACP agent**, on top of a swappable agent harness (Cline SDK first) and swappable models (cheap or local for most work, frontier models for hard planning). This keeps the editor question open.
 - **Proposed year-end goal (27 days):** no new product code is required before January 1. The goal is a solid, expert-shaped plan from start to finish. If any building happens, the targets are the Guided-mode foundation, a draft session completion form schema, and a first skills pack.
 - **Not decided:** legal structure (a North Carolina nonprofit is one option), editor base, license for the shared learning dataset, and funding.
 
@@ -21,7 +21,7 @@ Maintainer: David Grimsley (founder). Contact: partnerships@isquared.dev, grants
 
 1. Free useful access for open-source contributors, in exchange for a completed session completion form. The form is the core of the model, not an add-on.
 2. Paid users can skip the form and keep work private by default.
-3. Guided mode by default: infie inspects, explains, plans, collects evidence and proposes. Applying a plan, merging, publishing or sharing learning data requires explicit human approval. Personality or branding never adds authority.
+3. Guided mode by default: Infie inspects, explains, plans, collects evidence and proposes. Approvals apply by default and in guided mode, so applying a plan, merging, publishing or sharing learning data requires explicit human approval there. In complete mode she acts within the decisions and permissions the developer has set up. Personality or branding never adds authority.
 4. Nothing is shared without a preview and explicit approval. No raw conversations, secrets, credentials or repository content in shared learning.
 5. Local and hosted AI both supported. No mandatory vendor lock-in.
 6. Be honest about what is planned versus shipped.
@@ -31,27 +31,27 @@ Maintainer: David Grimsley (founder). Contact: partnerships@isquared.dev, grants
 
 - A public, open-source foundation called **MrDJ's Dev Suite (MDS)** (github.com/DavidJGrimsley/mrdj-dev-suite, MPL-2.0). Per its public README it is an Expo-oriented developer tooling foundation with project health checks ("Doctor"), a CLI, onboarding, a project generator, a reusable library, a knowledge package, an MCP server, and agent integrations for VS Code, Codex and Claude Code. Its pull request workflow is deliberately conservative (dry-run by default); we do not claim autonomous merging.
 - A working prototype of the broader i² idea built on that foundation, with a small group of invited testers. It is an early prototype. We are not claiming adoption numbers.
-- A planning direction for a coordinator agent (infie) with a small set of cooperating roles, and a Guided-first behavior model. Described in this document at the concept level only.
+- A planning direction for a coordinator agent (Infie) with a small set of cooperating roles, and a Guided-first behavior model. Described in this document at the concept level only.
 - A new, mostly empty public GitHub organization (github.com/iSquared-dev) and the domain isquared.dev. Mail and a one-page site are being set up.
 
-Not yet existing: a published infie, a finished completion-form schema, a skills pack, a funded budget, or a legal entity.
+Not yet existing: a published Infie, a finished completion-form schema, a skills pack, a funded budget, or a legal entity.
 
 ## 4. Architecture and stack (proposed)
 
-Principle: infie is a coordinator and a set of skills sitting on open standards, over a swappable harness and swappable models. We do not want to write a new agent harness.
+Principle: Infie is a coordinator and a set of skills sitting on open standards, over a swappable harness and swappable models. We do not want to write a new agent harness.
 
 | Layer | Proposal | Why |
 | --- | --- | --- |
 | Skills format | Agent Skills (SKILL.md folders; name and description frontmatter; short bodies with detail in references) | Open standard now stewarded by the Linux Foundation's Agentic AI Foundation; works across many agents |
 | Tools and data | MCP server (MDS already ships one) | Widest tool compatibility |
 | Repo instructions | AGENTS.md as a short router to docs | Cheap, agent-agnostic |
-| Editor seam | Agent Client Protocol (ACP): ship infie as an ACP agent | Runs in Zed natively and in VS Code and JetBrains via plugins, so the editor decision does not block us |
+| Editor seam | Agent Client Protocol (ACP): ship Infie as an ACP agent | Runs in Zed natively and in VS Code and JetBrains via plugins, so the editor decision does not block us |
 | Harness | Cline SDK first, behind a provider-neutral adapter. Prove the adapter with a second harness early (candidates: pi, OpenCode, goose, Hermes Agent over ACP) | Two harnesses is the best test that the adapter really is neutral |
 | Models | Tiered, provider-neutral (see section 10) | Controls cost, avoids lock-in |
 | Memory | Per-project memory as git-versioned Markdown plus a local full-text index; shared learning goes to a separate dataset repository | Portable, inspectable, user-owned |
 | Learning pipeline | Completion form, validate, redact, preview, approve, export (see section 7) | Matches the free-access model and approval rules |
 
-**Roles (concept level):** a coordinator (infie), session agents that do implementation, an independent read-only verifier that gathers evidence, and optional reviewers or short-lived scouts. The system, not the model, owns roles and permissions.
+**Roles (concept level):** a coordinator (Infie), session agents that do implementation, an independent read-only verifier that gathers evidence, and optional reviewers or short-lived scouts. The system, not the model, owns roles and permissions.
 
 **Surfaces (long term, not year-end):** a local core service plus an editor or ACP front end; website and mobile companions may follow. We are not promising TV or VR support.
 
@@ -59,10 +59,10 @@ Principle: infie is a coordinator and a set of skills sitting on open standards,
 
 ## 5. Guided mode
 
-Guided mode is infie's default and, in the first release, only mode.
+Guided mode is Infie's default. Approvals apply by default and in guided mode. In complete mode, with the right setup (proper context about the decisions the developer would make while they are AFK), she can act on the developer's behalf, within the decisions and permissions the developer has set up.
 
 - Infie may: read the project, explain it, ask clarifying questions, produce a plan, collect evidence (test results, diffs, logs), and propose work.
-- Infie may not, without an explicit human approval at that moment: apply a plan, change files, open or merge a pull request, publish anything, or share any learning data.
+- In guided mode, Infie may not, without an explicit human approval at that moment: apply a plan, change files, open or merge a pull request, publish anything, or share any learning data.
 - Every proposed action is shown with the evidence behind it and what will change.
 - Approvals are scoped (one action, not a standing grant) and logged locally.
 - Later modes (for example "assisted" and "autonomous within a sandbox") are out of scope until Guided mode is solid and the permission model has been reviewed by outside people.
@@ -109,16 +109,16 @@ A small, high-quality set is better than a large one. Proposed first candidates,
 
 We want to study existing public skill collections and multi-agent patterns for good practice, respect their licenses, and credit sources. We will not copy anything that has no license.
 
-## 9. Bridge between Grok Bots and infie
+## 9. Bridge between Grok Bots and Infie
 
-**Idea:** a two-way street. Infie can hand tasks to a Grok Bot, and a Grok Bot can hand tasks to infie. Example: an operations assistant (a Grok Bot) asks infie to build a project waitlist page, and infie returns a plan, then a proposed change for human approval; conversely, infie asks a Grok Bot to research a funding program, draft an email for approval, or look something up while a coding session continues.
+**Idea:** a two-way street. Infie can hand tasks to a Grok Bot, and a Grok Bot can hand tasks to Infie. Example: an operations assistant (a Grok Bot) asks Infie to build a project waitlist page, and Infie returns a plan, then a proposed change for human approval; conversely, Infie asks a Grok Bot to research a funding program, draft an email for approval, or look something up while a coding session continues.
 
 **Proposed approach (to be validated):**
 
-- Expose infie as an **MCP server** (tools such as "submit task", "get task status", "get plan", "approve or reject proposal") so any MCP-capable assistant, including a Grok Bot, can call it.
-- Give infie an **MCP client** and/or an **ACP/agent-to-agent** path so it can call out to assistants like a Grok Bot.
+- Expose Infie as an **MCP server** (tools such as "submit task", "get task status", "get plan", "approve or reject proposal") so any MCP-capable assistant, including a Grok Bot, can call her.
+- Give Infie an **MCP client** and/or an **ACP/agent-to-agent** path so she can call out to assistants like a Grok Bot.
 - A simple task envelope: id, goal, constraints, acceptance checks, requester, status, evidence links, and a required human-approval flag.
-- Guided mode applies in both directions: a task passed to infie can produce plans and proposals, but applying changes still needs a human approval. A task passed to a Grok Bot is similarly subject to that bot's own approval rules (for example, no sending messages without approval).
+- Guided mode applies in both directions: a task passed to Infie can produce plans and proposals, but applying changes in guided mode still needs a human approval. In complete mode she acts within the decisions and permissions the developer has set up. A task passed to a Grok Bot is similarly subject to that bot's own approval rules (for example, no sending messages without approval).
 - Security: authentication between the two sides, least-privilege scopes per task, an audit log, no secrets passed in task text, and treating all incoming task content as untrusted input.
 
 **Questions:** MCP only, or an agent-to-agent protocol such as A2A or ACP-based delegation? How should long-running tasks, cancellation and approvals be modeled? How do we avoid prompt injection across the bridge? What is the smallest demo that proves the idea?
@@ -145,13 +145,13 @@ Three directions are under evaluation; this plan does not choose one.
 | Exact (Expo's Rust app framework) | Good long-term fit with an Expo background | Very young (pre-alpha as described by its authors); we would build the shell ourselves |
 | Zed (and its agentic editor) | ACP support today; fast editor | Overlaps with parts of our review flow; license and openness of the newer pieces unverified |
 
-Because infie is planned as skills + MCP + ACP, it should work in all three and does not need the decision now. **Question:** is that actually true in practice, or will we hit features that only a deep editor integration can provide?
+Because Infie is planned as skills + MCP + ACP, she should work in all three and does not need the decision now. **Question:** is that actually true in practice, or will we hit features that only a deep editor integration can provide?
 
 ## 12. Phases and milestones (all PROPOSED, dates not committed)
 
 - **Phase 0, now through the end of December 2026: plan and listen.** Publish this plan in a public repository, collect feedback from experts and peers, record what we acted on. Stand up isquared.dev mail and a one-page site. No outreach until the project mailbox exists. No new product code required.
 - **Phase 1, proposed January 2027: foundation.** Finalize the stack decision. Draft the completion form schema v0 and the Guided-mode behavior spec. Skills pack skeleton. First public license and contributor docs.
-- **Phase 2, proposed February to March 2027: prove the seams.** infie as an MCP server and ACP agent. Run the Cline SDK harness plus a second harness behind the adapter. First end-to-end Guided session on a real project. First Grok Bot bridge demo.
+- **Phase 2, proposed February to March 2027: prove the seams.** Infie as an MCP server and ACP agent. Run the Cline SDK harness plus a second harness behind the adapter. First end-to-end Guided session on a real project. First Grok Bot bridge demo.
 - **Phase 3, proposed Spring 2027: closed beta.** Small group of testers, completion form v1, local redaction and preview flow, first learning-data review process.
 - **Phase 4, proposed mid-2027: public beta.** Free tier with completion forms, paid-private option design, documentation and accessibility work. Depends on funding and legal review.
 - **Phase 5, later: sustainability and governance.** Hosting, support and managed services (only if consistent with the mission), formal governance.
@@ -189,7 +189,7 @@ Programs we are exploring as possible targets (**none applied for, nothing award
 2. Is the completion-form-for-free-access trade fair and workable? What would make you opt in or out?
 3. What belongs in a first skills pack, and what should be left out?
 4. Where should the permission and policy logic live?
-5. How should the Grok Bot and infie bridge be modeled (MCP only, or agent-to-agent too)?
+5. How should the Grok Bot and Infie bridge be modeled (MCP only, or agent-to-agent too)?
 6. What is a defensible model routing policy?
 7. Which legal and governance route fits a project like this?
 8. How do we measure public benefit and learning outcomes honestly?
@@ -224,7 +224,7 @@ Please answer only the parts you know. Short answers are very welcome.
 
 - Which first five skills would you build? Any public skills or patterns we should study (with licenses we can respect)?
 
-**Grok Bot and infie bridge**
+**Grok Bot and Infie bridge**
 
 - Is MCP enough, or should we also support agent-to-agent protocols? How would you handle approvals and cancellation across the boundary?
 
