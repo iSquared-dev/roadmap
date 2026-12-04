@@ -187,7 +187,15 @@ Programs we are exploring as possible targets (**none applied for, nothing award
 - Prompt injection and permission abuse across tools and bridges. Mitigation: Guided mode, least privilege, audit logs.
 - Credibility: a new, unproven project. Mitigation: honesty about status, public plan, small shippable steps.
 
-## 16. Open questions
+## 16. Additional public features (ideas)
+
+As a public-benefit effort dedicated to sharing AI knowledge, iSquared could host public features beyond the IDE. One early idea is a shared AI memory / "second brain" hub, where developers and AI users keep structured knowledge (decisions, notes, project context) in open formats such as Markdown note vaults, so agents across tools (for example Claude, Grok, Cursor, and Infie) can use the same context without constant re-explaining, and so the user owns and controls their data.
+
+- This could build on Markdown-based note apps such as Obsidian.
+- Status: idea only. Not designed or scheduled.
+- Feedback is welcome, including whether this kind of public feature would be useful.
+
+## 17. Open questions
 
 1. The IDE prototype already exists on Code-OSS. Is keeping that base and using ACP as the seam with other editors the right evolution, or will the IDE need a deeper change?
 2. Is the completion-form-for-free-access trade fair and workable? What would make you opt in or out?
@@ -198,7 +206,7 @@ Programs we are exploring as possible targets (**none applied for, nothing award
 7. Which legal and governance route fits a project like this?
 8. How do we measure public benefit and learning outcomes honestly?
 
-## 17. What feedback we want
+## 18. What feedback we want
 
 Please answer only the parts you know. Short answers are very welcome.
 
@@ -250,7 +258,7 @@ Please answer only the parts you know. Short answers are very welcome.
 
 - If you might want to advise or contribute, what role would fit your time (a review conversation, a specific skill, an advisory seat)? No commitment is being asked for.
 
-## 18. How to respond
+## 19. How to respond
 
 This plan lives in this repository: [github.com/iSquared-dev/roadmap](https://github.com/iSquared-dev/roadmap).
 
