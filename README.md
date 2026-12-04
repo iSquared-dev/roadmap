@@ -6,7 +6,7 @@ This repository holds the tentative public plan for **The iSquared Project**, an
 
 ## The iSquared Project
 
-The iSquared Project (i²) is an emerging open-source, public-benefit effort to build an AI-native IDE and an ecosystem of surfaces and agents, with tooling that keeps users in control of their code, privacy, portability, and choice of model provider. The primary local surface is a desktop IDE prototype built on Code-OSS, with a separate local core service for sessions, agent execution, events and policy. A companion app for Meta Quest has been started and is not shipped. Further surfaces, from watches and phones to TVs and VR headsets, plus web and mobile companions that share cross-device state, are planned, not shipped. It is led by its founder, David Grimsley. It is not a legal entity and is not claiming to be a nonprofit. Legal structure is undecided. Website: [https://isquared.dev](https://isquared.dev).
+The iSquared Project is the public name of this effort (also written i²). It is an emerging open-source, public-benefit effort to build an AI-native IDE and an ecosystem of surfaces and agents, with tooling that keeps users in control of their code, privacy, portability, and choice of model provider. The primary local surface is a desktop IDE prototype, with a separate local core service for sessions, agent execution, events and policy. Code-OSS was one host option considered; the stack decision is still open. A companion app for Meta Quest has been started and is not shipped. Further surfaces, from watches and phones to TVs and VR headsets, plus web and mobile companions that share cross-device state, are planned, not shipped. Infinite Intelligence means taking knowledge others shared freely, applying it, and packaging it for others to use. It is led by its founder, David Grimsley. It is not a legal entity and is not claiming to be a nonprofit. Legal structure is undecided. Website: [https://isquared.dev](https://isquared.dev).
 
 ## Infie
 
@@ -55,12 +55,13 @@ The working draft is [PLAN.md](PLAN.md).
 13. [Governance and organization](PLAN.md#13-governance-and-organization)
 14. [Funding needs](PLAN.md#14-funding-needs)
 15. [Risks](PLAN.md#15-risks)
-16. [Additional public features (ideas)](PLAN.md#16-additional-public-features-ideas)
-17. [Research directions (ideas)](PLAN.md#17-research-directions-ideas)
-18. [Open questions](PLAN.md#18-open-questions)
-19. [What feedback we want](PLAN.md#19-what-feedback-we-want)
-20. [How to respond](PLAN.md#20-how-to-respond)
+16. [Later](PLAN.md#16-later)
+17. [Additional public features (ideas)](PLAN.md#17-additional-public-features-ideas)
+18. [Research directions (ideas)](PLAN.md#18-research-directions-ideas)
+19. [Open questions](PLAN.md#19-open-questions)
+20. [What feedback we want](PLAN.md#20-what-feedback-we-want)
+21. [How to respond](PLAN.md#21-how-to-respond)
 
 ## License
 
-This repository is licensed under the [Apache License 2.0](LICENSE). The plan says this first repository uses Apache-2.0. The existing MrDJ's Dev Suite repository is MPL-2.0. The license for any shared learning dataset is undecided.
+This repository is licensed under the [Apache License 2.0](LICENSE). Licensing is tentative until the core team forms: new organization repositories use Apache-2.0, the existing MrDJ's Dev Suite repository is MPL-2.0, and the shared learning / knowledge dataset is tentatively CC BY 4.0.

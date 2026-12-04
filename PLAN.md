@@ -6,12 +6,13 @@ Maintainer: David Grimsley (founder).
 
 ## 1. Summary
 
-- **The iSquared Project** (i², site: isquared.dev) is an emerging open-source, public-benefit effort to build an AI-native IDE and an ecosystem of surfaces and agents. The tooling should keep users in control of their code, privacy, portability and choice of model provider. The primary local surface is a desktop IDE. A prototype already exists (see section 3). Further surfaces are planned, not shipped (see section 4).
+- **The iSquared Project** is the public name of this effort (also written i²; site: isquared.dev). It is an emerging open-source, public-benefit effort to build an AI-native IDE and an ecosystem of surfaces and agents. The tooling should keep users in control of their code, privacy, portability and choice of model provider. The primary local surface is a desktop IDE. A prototype already exists (see section 3). Further surfaces are planned, not shipped (see section 4).
 - **Infie** is one part of that ecosystem: the coordinating agent whose primary job is helping developers manage their projects. She is not the whole project. With the right setup (proper context about the decisions the developer would make while they are AFK), Infie in complete mode can act on the developer's behalf. Approvals apply by default and in guided mode. In complete mode she acts within the decisions and permissions the developer has set up.
-- **The free-access model:** useful free access for open-source contributors is paid for with a structured **session completion form** at the end of each session. Paid users may skip the form and keep their work private by default. Any shared learning payload is previewed and explicitly approved by the user first. Raw conversations, secrets, credentials and repository contents never go into shared learning.
-- **Proposed technical direction:** keep the Code-OSS IDE as the primary local surface, and use ACP as an interoperability seam with other editors. Build Infie as a **skills pack + MCP server + ACP agent**, on top of a swappable agent harness (Cline SDK first) and swappable models (cheap or local for most work, frontier models for hard planning). How the IDE prototype evolves is an open question (section 11). Whether to have an IDE is not.
+- **Infinite Intelligence** means taking knowledge others shared freely, applying it, and packaging it for others to use. The session completion form and the shared learning pipeline are how that idea shows up in the product.
+- **The free-access model:** useful free access for open-source contributors is paid for with a structured **session completion form** at the end of each session. On the free tier, that form is required. The requirement is enforced by a limited number of free sessions. An optional auto-submit setting can send the form with little interruption, so it barely gets in the user's way. Paid users may skip the form and keep their work private by default. Any shared learning payload is previewed and explicitly approved by the user first. Raw conversations, secrets, credentials and repository contents never go into shared learning. Pricing and feature lists shown in the IDE prototype are placeholders, not a final offering.
+- **Proposed technical direction:** use ACP as an interoperability seam with other editors. Build Infie as a **skills pack + MCP server + ACP agent**, on top of a swappable agent harness (Cline SDK first) and swappable models (cheap or local for most work, frontier models for hard planning). Code-OSS was one host option considered for the desktop IDE; the stack decision is still open (section 11). Whether to have an IDE is not.
 - **Proposed year-end goal (27 days):** no new product code is required before January 1. The goal is a solid, expert-shaped plan from start to finish. If any building happens, the targets are the collaboration-mode foundation (guided and complete), a draft session completion form schema, and a first skills pack.
-- **Not decided:** legal structure (a North Carolina nonprofit is one option), how the IDE prototype evolves, license for the shared learning dataset, and funding.
+- **Not decided:** legal structure (a North Carolina nonprofit is one option), how the IDE prototype evolves (the stack decision is still open), confirmation of the tentative license map when the core team forms, and funding.
 
 ## 2. Mission and principles
 
@@ -19,7 +20,7 @@ Maintainer: David Grimsley (founder).
 
 **Principles we intend to hold to (feedback welcome on every one):**
 
-1. Free useful access for open-source contributors, in exchange for a completed session completion form. The form is the core of the model, not an add-on.
+1. Free useful access for open-source contributors, in exchange for a completed session completion form. The form is required on the free tier, and a limited number of free sessions is what enforces it. An optional auto-submit setting can send the form with little interruption. The form is the core of the model, not an add-on. Pricing and feature lists in the prototype are placeholders.
 2. Paid users can skip the form and keep work private by default.
 3. Guided mode is Infie's default collaboration mode: she inspects, explains, plans, collects evidence and proposes. Approvals apply by default and in guided mode, so applying a plan, merging, publishing or sharing learning data requires explicit human approval there. Complete mode is the other named mode: she acts within the decisions and permissions the developer has set up. Personality or branding never adds authority.
 4. Nothing is shared without a preview and explicit approval. No raw conversations, secrets, credentials or repository content in shared learning.
@@ -30,7 +31,7 @@ Maintainer: David Grimsley (founder).
 ## 3. What exists today (high level)
 
 - A public, open-source foundation called **MrDJ's Dev Suite (MDS)** (github.com/DavidJGrimsley/mrdj-dev-suite, MPL-2.0). Per its public README it is an Expo-oriented developer tooling foundation with project health checks ("Doctor"), a CLI, onboarding, a project generator, a reusable library, a knowledge package, an MCP server, and agent integrations for VS Code, Codex and Claude Code. Its pull request workflow is deliberately conservative (dry-run by default); we do not claim autonomous merging.
-- A desktop IDE prototype, the primary local surface. It is built on Code-OSS, with a separate local core service for sessions, agent execution, events and policy. Work is organized as Home, Project, Session, Pull request/review, and Completion/learning. It is an early prototype. A small group of invited testers has used it. We are not claiming adoption numbers.
+- A desktop IDE prototype, the primary local surface, with a separate local core service for sessions, agent execution, events and policy. Work is organized as Home, Project, Session, Pull request/review, and Completion/learning. It is an early prototype. Code-OSS was one host option considered; the stack decision is still open (section 11). A small group of invited testers has used it. We are not claiming adoption numbers.
 - A companion app for Meta Quest (VR) has been started. It is not shipped.
 - A planning direction for Infie, the project-management agent, with a small set of cooperating roles. Guided mode and complete mode are her collaboration modes, described in this document at the concept level only.
 - A new, mostly empty public GitHub organization (github.com/iSquared-dev) and the domain isquared.dev. Mail and a one-page site are being set up.
@@ -46,7 +47,7 @@ Principle: the desktop IDE is the primary local surface. Infie is a coordinator 
 | Skills format | Agent Skills (SKILL.md folders; name and description frontmatter; short bodies with detail in references) | Open standard now stewarded by the Linux Foundation's Agentic AI Foundation; works across many agents |
 | Tools and data | MCP server (MDS already ships one) | Widest tool compatibility |
 | Repo instructions | AGENTS.md as a short router to docs | Cheap, agent-agnostic |
-| Editor seam | Agent Client Protocol (ACP): keep the Code-OSS IDE, and ship Infie as an ACP agent so she can also run in other editors | Interoperability seam with other editors. The IDE already exists; this is not a decision to postpone having one |
+| Editor seam | Agent Client Protocol (ACP): ship Infie as an ACP agent so she can run in the desktop IDE and in other editors | Interoperability seam with other editors. The IDE already exists; this is not a decision to postpone having one. Code-OSS was one host option considered; the stack decision is still open |
 | Harness | Cline SDK first, behind a provider-neutral adapter. Prove the adapter with a second harness early (candidates: pi, OpenCode, goose, Hermes Agent over ACP) | Two harnesses is the best test that the adapter really is neutral |
 | Models | Tiered, provider-neutral (see section 10) | Controls cost, avoids lock-in |
 | Memory | Per-project memory as git-versioned Markdown plus a local full-text index; shared learning goes to a separate dataset repository | Portable, inspectable, user-owned |
@@ -54,7 +55,7 @@ Principle: the desktop IDE is the primary local surface. Infie is a coordinator 
 
 **Roles (concept level):** a coordinator (Infie), session agents that do implementation, an independent read-only verifier that gathers evidence, and optional reviewers or short-lived scouts. The system, not the model, owns roles and permissions.
 
-**Surfaces:** The desktop IDE prototype and its local core service exist today and are the primary local surface. A Meta Quest companion has been started and is not shipped. Planned, not shipped: surfaces from watches and phones to TVs and VR headsets, plus web and mobile companions that share cross-device state. ACP is the proposed seam with editors other than the Code-OSS IDE.
+**Surfaces:** The desktop IDE prototype and its local core service exist today and are the primary local surface. A Meta Quest companion has been started and is not shipped. Planned, not shipped: surfaces from watches and phones to TVs and VR headsets, plus web and mobile companions that share cross-device state. ACP is the proposed seam with other editors.
 
 **Design notes we want challenged:** whether MCP plus ACP plus skills is enough of a seam between the IDE and other editors; whether the permission model should live in the harness adapter or in a separate policy service; how to test that a harness swap does not change behavior.
 
@@ -83,9 +84,9 @@ The IDE prototype organizes work as Home, Project, Session, Pull request/review,
 - Suggested improvement to a skill, doc or workflow.
 - Consent choices: what, if anything, may be shared.
 
-**Rules:** the form is drafted locally from the diff, test results and a session worksheet, then edited by the user. It follows a versioned schema and is validated in code (not only by a model). It never contains raw conversation text, secrets, credentials, or repository contents.
+**Rules:** the form is drafted locally from the diff, test results and a session worksheet, then edited by the user. It follows a versioned schema and is validated in code (not only by a model). It never contains raw conversation text, secrets, credentials, or repository contents. On the free tier, the form is required, and a limited number of free sessions is what enforces that requirement. An optional auto-submit setting can send the form with little interruption. Pricing and feature lists shown in the prototype are placeholders, not a final offering.
 
-**Open design problems:** how detailed is too detailed (burden versus value); how to stop people from filling forms with junk to get free access; whether quality of a form affects access; accessibility for people who write less; how to handle minors and personal data; who owns the contributed forms and under what license (undecided, needs legal review).
+**Open design problems:** how detailed is too detailed (burden versus value); how to stop people from filling forms with junk to get free access; whether quality of a form affects access; accessibility for people who write less; how to handle minors and personal data; who owns the contributed forms and under what license (tentatively CC BY 4.0 until the core team forms; legal review still expected).
 
 ## 7. Learning pipeline (design only)
 
@@ -95,7 +96,7 @@ The IDE prototype organizes work as Home, Project, Session, Pull request/review,
 4. Preview and approve: the user sees exactly what would be shared. No approval, no upload.
 5. Store: project memory stays local and versioned; the shared set goes to a separate dataset repository.
 6. Distill: humans review proposed skill and doc changes derived from the shared set through pull requests, so skills improve without silent self-modification.
-7. Publish: an open dataset under a license chosen after legal review. Counsel should check consent wording, contributor terms and personal-data issues before anything is published. This is not legal advice and no decision has been made.
+7. Publish: an open dataset under CC BY 4.0 (tentative until the core team forms). Counsel should check consent wording, contributor terms and personal-data issues before anything is published. This is not legal advice.
 
 ## 8. Skills pack (first version)
 
@@ -139,17 +140,17 @@ Goal: keep per-session cost low enough that a free tier is sustainable, without 
 
 ## 11. How the IDE evolves (open)
 
-A desktop IDE prototype already exists. It is built on Code-OSS and is the primary local surface. This section is about how that prototype evolves. It is not a question of whether the project has an IDE.
+A desktop IDE prototype already exists and is the primary local surface. This section is about how that prototype evolves, including what it is hosted on. It is not a question of whether the project has an IDE. The stack decision is still open. Code-OSS was one host option considered; it is not a claim about what the current prototype is built on.
 
-The leading idea is to keep the Code-OSS base and use ACP as an interoperability seam with other editors, so Infie can work in the IDE and also in other editors. Other directions are still under evaluation. This plan does not choose a replacement for the current base.
+The leading idea is to use ACP as an interoperability seam with other editors, so Infie can work in the IDE and also in other editors. Other directions are still under evaluation. This plan does not choose a host.
 
 | Option | Pros | Cons |
 | --- | --- | --- |
-| Keep the Code-OSS fork (current prototype base) | Largest extension ecosystem, familiar; the prototype is already here | We maintain a fork; heaviest maintenance |
+| Code-OSS (one host option considered) | Largest extension ecosystem, familiar | We would maintain a fork; heaviest maintenance |
 | Exact (Expo's Rust app framework) | Good long-term fit with an Expo background | Very young (pre-alpha as described by its authors); we would build the shell ourselves |
 | Zed (and its agentic editor) | ACP support today; fast editor | Overlaps with parts of our review flow; license and openness of the newer pieces unverified |
 
-**Question:** if we keep the Code-OSS base and use ACP as the seam, where does that fall short of a deeper change to the IDE?
+**Question:** if we use ACP as the seam with other editors, where does that fall short of a deeper change to the IDE? Which host option should we take forward, and why?
 
 ## 12. Phases and milestones (all PROPOSED, dates not committed)
 
@@ -167,7 +168,7 @@ Each phase has an exit review with outside feedback before the next begins.
 - **Today:** an independent open-source project led by its founder. Not a legal entity. No tax-exempt status. We are not claiming to be a nonprofit.
 - **Under evaluation, undecided:** (a) stay an independent open-source project; (b) join a fiscal sponsor so we can accept donations and grants early; (c) form a North Carolina nonprofit corporation and later seek federal 501(c)(3) recognition. Incorporation is not the same as tax exemption, and these routes have different costs, filings, board duties and limits on private benefit. We plan to verify with primary sources and a qualified professional before choosing.
 - **Open questions:** what a minimum viable advisory board looks like; how contributors' work, the dataset and trademarks are owned; how commercial services would fit with public-benefit goals; what conflict-of-interest rules we need from day one.
-- **Licensing:** the first repository will use Apache-2.0 (patent grant, common for agent tooling). The existing MDS repository is MPL-2.0. The license for any shared learning dataset is undecided.
+- **Licensing (tentative until the core team forms):** the existing MDS repository is MPL-2.0. New organization repositories use Apache-2.0 (patent grant, common for agent tooling). The shared learning / knowledge dataset is tentatively CC BY 4.0. These choices can be revisited when the core team is in place.
 
 ## 14. Funding needs
 
@@ -187,7 +188,15 @@ Programs we are exploring as possible targets (**none applied for, nothing award
 - Prompt injection and permission abuse across tools and bridges. Mitigation: Guided mode, least privilege, audit logs.
 - Credibility: a new, unproven project. Mitigation: honesty about status, public plan, small shippable steps.
 
-## 16. Additional public features (ideas)
+## 16. Later
+
+These items are planned for later work. They are not in the current phases and are not scheduled.
+
+- **Jenny and Exact:** Jenny helps you decide what framework a new project will use. Exact is the framework used in the demo prototype.
+- **Learning and play:** levels, tutorials and games as IDE widgets; a games SDK; and a marketplace.
+- **Alternative input:** the IDE and Infie should also be usable in a controller-only mode and a voice-only mode.
+
+## 17. Additional public features (ideas)
 
 As a public-benefit effort dedicated to sharing AI knowledge, iSquared could host public features beyond the IDE. One early idea is a shared AI memory / "second brain" hub, where developers and AI users keep structured knowledge (decisions, notes, project context) in open formats such as Markdown note vaults, so agents across tools (for example Claude, Grok, Cursor, and Infie) can use the same context without constant re-explaining, and so the user owns and controls their data.
 
@@ -195,11 +204,11 @@ As a public-benefit effort dedicated to sharing AI knowledge, iSquared could hos
 - Status: idea only. Not designed or scheduled.
 - Feedback is welcome, including whether this kind of public feature would be useful.
 
-## 17. Research directions (ideas)
+## 18. Research directions (ideas)
 
 iSquared plans to explore quantum computing carefully and in the open, without claiming a quantum advantage it has not measured.
 
-A public starting point already exists, separate from the IDE: the open-source [Quantum API](https://github.com/DavidJGrimsley/quantum-api) (Apache-2.0). It is a Qiskit-based service with a live, documented endpoint, SDKs and engine plugins, a simulator path, a classical fallback and optional bring-your-own IBM Quantum hardware jobs, and it has already been used in games and educational demos. Whether that work later moves under the iSquared organization is not decided here.
+A public starting point already exists, separate from the IDE: the open-source [Quantum API](https://github.com/DavidJGrimsley/quantum-api). Its LICENSE file contains the Apache License, Version 2.0. It is a Qiskit-based service with a live, documented endpoint, SDKs and engine plugins, a simulator path, a classical fallback and optional bring-your-own IBM Quantum hardware jobs, and it has already been used in games and educational demos. Whether that work later moves under the iSquared organization is not decided here.
 
 How we would approach it:
 
@@ -217,9 +226,9 @@ Any result would be clearly labeled as coming from quantum hardware, a simulator
 
 **Status:** idea only, not designed or scheduled. We want guidance from quantum computing experts before starting any of it, and quantum research will not be presented as a shipped or performance feature of the IDE. This direction may also interest grant makers and research partners.
 
-## 18. Open questions
+## 19. Open questions
 
-1. The IDE prototype already exists on Code-OSS. Is keeping that base and using ACP as the seam with other editors the right evolution, or will the IDE need a deeper change?
+1. A desktop IDE prototype already exists. The stack decision, including the host, is still open (Code-OSS was one host option considered). Is using ACP as the seam with other editors the right evolution, or will the IDE need a deeper change?
 2. Is the completion-form-for-free-access trade fair and workable? What would make you opt in or out?
 3. What belongs in a first skills pack, and what should be left out?
 4. Where should the permission and policy logic live?
@@ -228,7 +237,7 @@ Any result would be clearly labeled as coming from quantum hardware, a simulator
 7. Which legal and governance route fits a project like this?
 8. How do we measure public benefit and learning outcomes honestly?
 
-## 19. What feedback we want
+## 20. What feedback we want
 
 Please answer only the parts you know. Short answers are very welcome.
 
@@ -239,7 +248,7 @@ Please answer only the parts you know. Short answers are very welcome.
 
 **Architecture and stack**
 
-- Are skills + MCP + ACP the right seam between the Code-OSS IDE and other editors? What is missing?
+- Are skills + MCP + ACP the right seam between the desktop IDE and other editors? What is missing?
 - Is Cline SDK a sound first harness? Which second harness best proves neutrality?
 - Where would you put the permission and policy layer?
 
@@ -268,7 +277,7 @@ Please answer only the parts you know. Short answers are very welcome.
 
 **IDE evolution**
 
-- The prototype is a Code-OSS IDE. If you have shipped on Code-OSS, Zed or Exact, what do you wish you had known about keeping that base and using ACP as a seam with other editors?
+- A desktop IDE prototype already exists, and the host / stack decision is still open (Code-OSS was one option considered). If you have shipped on Code-OSS, Zed or Exact, what do you wish you had known about choosing a host and using ACP as a seam with other editors?
 
 **Phases, governance and funding**
 
@@ -280,7 +289,7 @@ Please answer only the parts you know. Short answers are very welcome.
 
 - If you might want to advise or contribute, what role would fit your time (a review conversation, a specific skill, an advisory seat)? No commitment is being asked for.
 
-## 20. How to respond
+## 21. How to respond
 
 This plan lives in this repository: [github.com/iSquared-dev/roadmap](https://github.com/iSquared-dev/roadmap).
 
