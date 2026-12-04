@@ -55,9 +55,11 @@ The working draft is [PLAN.md](PLAN.md).
 13. [Governance and organization](PLAN.md#13-governance-and-organization)
 14. [Funding needs](PLAN.md#14-funding-needs)
 15. [Risks](PLAN.md#15-risks)
-16. [Open questions](PLAN.md#16-open-questions)
-17. [What feedback we want](PLAN.md#17-what-feedback-we-want)
-18. [How to respond](PLAN.md#18-how-to-respond)
+16. [Additional public features (ideas)](PLAN.md#16-additional-public-features-ideas)
+17. [Research directions (ideas)](PLAN.md#17-research-directions-ideas)
+18. [Open questions](PLAN.md#18-open-questions)
+19. [What feedback we want](PLAN.md#19-what-feedback-we-want)
+20. [How to respond](PLAN.md#20-how-to-respond)
 
 ## License
 

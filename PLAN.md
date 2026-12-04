@@ -195,7 +195,16 @@ As a public-benefit effort dedicated to sharing AI knowledge, iSquared could hos
 - Status: idea only. Not designed or scheduled.
 - Feedback is welcome, including whether this kind of public feature would be useful.
 
-## 17. Open questions
+## 17. Research directions (ideas)
+
+iSquared plans to explore quantum computing carefully and in the open, without claiming a quantum advantage it has not measured.
+
+- Start classical: everything runs on classical computing first.
+- Run in tandem: for selected workloads, run quantum approaches alongside the classical ones for a period and compare results, cost and speed.
+- Apply where it helps: adopt quantum methods only where the comparison shows a real benefit, and publish what we learn.
+- Status: idea only. Not designed or scheduled; we would want guidance from quantum computing experts before starting.
+
+## 18. Open questions
 
 1. The IDE prototype already exists on Code-OSS. Is keeping that base and using ACP as the seam with other editors the right evolution, or will the IDE need a deeper change?
 2. Is the completion-form-for-free-access trade fair and workable? What would make you opt in or out?
@@ -206,7 +215,7 @@ As a public-benefit effort dedicated to sharing AI knowledge, iSquared could hos
 7. Which legal and governance route fits a project like this?
 8. How do we measure public benefit and learning outcomes honestly?
 
-## 18. What feedback we want
+## 19. What feedback we want
 
 Please answer only the parts you know. Short answers are very welcome.
 
@@ -258,7 +267,7 @@ Please answer only the parts you know. Short answers are very welcome.
 
 - If you might want to advise or contribute, what role would fit your time (a review conversation, a specific skill, an advisory seat)? No commitment is being asked for.
 
-## 19. How to respond
+## 20. How to respond
 
 This plan lives in this repository: [github.com/iSquared-dev/roadmap](https://github.com/iSquared-dev/roadmap).
 
