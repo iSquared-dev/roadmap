@@ -199,10 +199,22 @@ As a public-benefit effort dedicated to sharing AI knowledge, iSquared could hos
 
 iSquared plans to explore quantum computing carefully and in the open, without claiming a quantum advantage it has not measured.
 
-- Start classical: everything runs on classical computing first.
-- Run in tandem: for selected workloads, run quantum approaches alongside the classical ones for a period and compare results, cost and speed.
-- Apply where it helps: adopt quantum methods only where the comparison shows a real benefit, and publish what we learn.
-- Status: idea only. Not designed or scheduled; we would want guidance from quantum computing experts before starting.
+A public starting point already exists, separate from the IDE: the open-source [Quantum API](https://github.com/DavidJGrimsley/quantum-api) (Apache-2.0). It is a Qiskit-based service with a live, documented endpoint, SDKs and engine plugins, a simulator path, a classical fallback and optional bring-your-own IBM Quantum hardware jobs, and it has already been used in games and educational demos. Whether that work later moves under the iSquared organization is not decided here.
+
+How we would approach it:
+
+- **Start classical:** the IDE, Infie and production workflows run on classical computing first. A classical result stays the baseline and the decision-maker until a comparison shows otherwise.
+- **Run in tandem:** for selected, frozen workloads, run a quantum approach (simulator and, where it makes sense, real hardware) alongside the classical one for a period, and compare result quality, cost, speed (including hardware queue time) and reproducibility.
+- **Apply where it helps:** adopt a quantum method only where that comparison shows a real benefit, and publish what we learn, including negative or inconclusive results.
+
+Possible pieces, if this goes ahead:
+
+- **Quantum Engineering Studio:** building and compiling circuits for a chosen target, explicit approval before any real-hardware run, hardware job status and results, and reproducible experiment cards inside i2 sessions.
+- **Infie Portfolio Optimizer:** an opt-in research workflow that tries quantum methods for assigning tasks to agents and scheduling dependent work, with a strong classical solver kept as the production baseline and decision-maker.
+- **Quantum Benchmark Lab:** the same frozen workload run on classical solvers and real quantum hardware, measuring feasibility, solution quality, result distribution, queue-inclusive latency, hardware time, cost and reproducibility before any quantum recommendation is turned on.
+- **Clear labels and records:** every result says whether it ran on quantum hardware, a hybrid service, a simulator or classically, and hardware runs keep a redacted record of inputs, settings, cost, results and how they compared with the classical baseline.
+
+**Status:** idea only, not designed or scheduled. We want guidance from quantum computing experts before starting any of it, and quantum research will not be presented as a shipped or performance feature of the IDE. This direction may also interest grant makers and research partners.
 
 ## 18. Open questions
 
