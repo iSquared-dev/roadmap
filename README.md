@@ -1,16 +1,16 @@
 # The iSquared Project
 
-This repository holds the tentative public plan for **Infie** and **The iSquared Project**, so experts and fellow programmers can comment on it in public.
+This repository holds the tentative public plan for **The iSquared Project**, an AI-native IDE and an ecosystem of surfaces and agents, so experts and fellow programmers can comment on it in public.
 
-**Status:** Planning phase, no code yet, feedback wanted. Draft v0.1, Dec 4, 2026. Nothing in the plan is final, funded, shipped, or promised. The plan describes an early prototype of the broader idea and does not claim adoption numbers.
+**Status:** Planning phase, feedback wanted. Draft v0.1, Dec 4, 2026. Nothing in the plan is final, funded, shipped, or promised. A desktop IDE prototype already exists. This repository is the plan, not that code. The plan claims no adoption numbers.
 
 ## The iSquared Project
 
-The iSquared Project (i²) is an emerging open-source, public-benefit effort to build accessible, AI-assisted developer tooling that keeps users in control of their code, privacy, portability, and choice of model provider. It is led by its founder, David Grimsley. It is not a legal entity and is not claiming to be a nonprofit. Legal structure is undecided. Website: [https://isquared.dev](https://isquared.dev).
+The iSquared Project (i²) is an emerging open-source, public-benefit effort to build an AI-native IDE and an ecosystem of surfaces and agents, with tooling that keeps users in control of their code, privacy, portability, and choice of model provider. The primary local surface is a desktop IDE prototype built on Code-OSS, with a separate local core service for sessions, agent execution, events and policy. A companion app for Meta Quest has been started and is not shipped. Further surfaces, from watches and phones to TVs and VR headsets, plus web and mobile companions that share cross-device state, are planned, not shipped. It is led by its founder, David Grimsley. It is not a legal entity and is not claiming to be a nonprofit. Legal structure is undecided. Website: [https://isquared.dev](https://isquared.dev).
 
 ## Infie
 
-Infie is the planned coordinator agent at the center of that tooling. Her primary job is helping developers manage their projects. With the right setup (proper context about the decisions the developer would make while they are AFK), she can act on the developer's behalf in complete mode. Approvals apply by default and in guided mode; in complete mode she acts within the decisions and permissions the developer has set up. The proposed direction is an editor-independent skills pack, MCP server, and ACP agent, on a swappable harness and swappable models. A published Infie does not exist yet.
+Infie is the coordinating agent inside that ecosystem, not the whole project. Her primary job is helping developers manage their projects. With the right setup (proper context about the decisions the developer would make while they are AFK), she can act on the developer's behalf in complete mode. Approvals apply by default and in guided mode; in complete mode she acts within the decisions and permissions the developer has set up. The proposed direction for her is a skills pack, MCP server, and ACP agent, on a swappable harness and swappable models, so she can work in the IDE and in other editors through ACP. A published Infie does not exist yet.
 
 ## How to give feedback
 
@@ -44,13 +44,13 @@ The working draft is [PLAN.md](PLAN.md).
 2. [Mission and principles](PLAN.md#2-mission-and-principles)
 3. [What exists today (high level)](PLAN.md#3-what-exists-today-high-level)
 4. [Architecture and stack (proposed)](PLAN.md#4-architecture-and-stack-proposed)
-5. [Guided mode](PLAN.md#5-guided-mode)
+5. [Infie collaboration modes](PLAN.md#5-infie-collaboration-modes)
 6. [Session lifecycle and the session completion form](PLAN.md#6-session-lifecycle-and-the-session-completion-form)
 7. [Learning pipeline (design only)](PLAN.md#7-learning-pipeline-design-only)
 8. [Skills pack (first version)](PLAN.md#8-skills-pack-first-version)
-9. [Bridge between Grok Bots and Infie](PLAN.md#9-bridge-between-grok-bots-and-infie)
+9. [Bridge between personal AI assistants and Infie](PLAN.md#9-bridge-between-personal-ai-assistants-and-infie)
 10. [Models and cost strategy](PLAN.md#10-models-and-cost-strategy)
-11. [The editor question (open)](PLAN.md#11-the-editor-question-open)
+11. [How the IDE evolves (open)](PLAN.md#11-how-the-ide-evolves-open)
 12. [Phases and milestones (all PROPOSED, dates not committed)](PLAN.md#12-phases-and-milestones-all-proposed-dates-not-committed)
 13. [Governance and organization](PLAN.md#13-governance-and-organization)
 14. [Funding needs](PLAN.md#14-funding-needs)

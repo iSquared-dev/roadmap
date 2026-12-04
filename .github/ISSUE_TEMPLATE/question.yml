@@ -14,7 +14,7 @@ body:
     attributes:
       label: Section
       description: Optional. Section number and heading, if this is about a specific part of PLAN.md.
-      placeholder: "11. The editor question"
+      placeholder: "11. How the IDE evolves"
     validations:
       required: false
   - type: textarea

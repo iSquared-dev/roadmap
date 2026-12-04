@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is in the planning phase. There is no product code here yet. The useful contribution right now is feedback on [PLAN.md](PLAN.md).
+This repository holds the public plan for The iSquared Project: an AI-native IDE and an ecosystem of surfaces and agents. Infie is the project-management agent inside that ecosystem, not the whole plan. The repository is in the planning phase. There is no product code here yet. The useful contribution right now is feedback on [PLAN.md](PLAN.md).
 
 Code contributions open later, after outside review has shaped the plan. Please do not open pull requests that add application code, continuous integration, or funding configuration.
 
