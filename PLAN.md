@@ -1,18 +1,19 @@
 # The iSquared Project: Tentative Plan v0.1 (for feedback)
 
-**Status:** Draft v0.1, Dec 4, 2026 (US Eastern). Planning phase. Nothing here is final, funded, shipped or promised. This is a working draft that we want experts and fellow programmers to correct, challenge and improve. Please be blunt.
+**Status:** Draft v0.1, Dec 4, 2026, revised Dec 5, 2026 after the founder's review (US Eastern). Planning phase. Nothing here is final, funded, shipped or promised. This is a working draft that we want experts and fellow programmers to correct, challenge and improve. Please be blunt.
 
 Maintainer: David Grimsley (founder).
 
 ## 1. Summary
 
 - **The iSquared Project** is the public name of this effort (also written i²; site: isquared.dev). It is an emerging open-source, public-benefit effort to build an AI-native IDE and an ecosystem of surfaces and agents. The tooling should keep users in control of their code, privacy, portability and choice of model provider. The primary local surface is a desktop IDE. A prototype already exists (see section 3). Further surfaces are planned, not shipped (see section 4).
+- **Always a nonprofit:** iSquared is 100% planned to be a nonprofit, and it will always stay a nonprofit. That is settled. What is still being decided is the legal form it takes (for example, a North Carolina nonprofit corporation, possibly with a fiscal sponsor first; see section 13). Until that legal step is done, iSquared is not yet a registered nonprofit and does not claim to be one.
 - **Infie** is one part of that ecosystem: the coordinating agent whose primary job is helping developers manage their projects. She is not the whole project. With the right setup (proper context about the decisions the developer would make while they are AFK), Infie in complete mode can act on the developer's behalf. Approvals apply by default and in guided mode. In complete mode she acts within the decisions and permissions the developer has set up.
-- **Infinite Intelligence** means taking knowledge others shared freely, applying it, and packaging it for others to use. The session completion form and the shared learning pipeline are how that idea shows up in the product.
+- **Infinite Intelligence** is a curated library of knowledge and agent skills that grows over time. It grows by taking knowledge others shared freely, applying it, and packaging it for others to use, and by learning from the people who use iSquared. The session completion form and the shared learning pipeline are the main way users add to it: what Infie and the Session Agents got right or wrong goes back to the library, not into anyone's codebase. Users can also submit tutorials, widgets and games to it.
 - **The free-access model:** useful free access for open-source contributors is paid for with a structured **session completion form** at the end of each session. On the free tier, that form is required. The requirement is enforced by a limited number of free sessions. An optional auto-submit setting can send the form with little interruption, so it barely gets in the user's way. Paid users may skip the form and keep their work private by default. Any shared learning payload is previewed and explicitly approved by the user first. Raw conversations, secrets, credentials and repository contents never go into shared learning. Pricing and feature lists shown in the IDE prototype are placeholders, not a final offering.
-- **Proposed technical direction:** use ACP as an interoperability seam with other editors. Build Infie as a **skills pack + MCP server + ACP agent**, on top of a swappable agent harness (Cline SDK first) and swappable models (cheap or local for most work, frontier models for hard planning). Code-OSS was one host option considered for the desktop IDE; the stack decision is still open (section 11). Whether to have an IDE is not.
+- **Proposed technical direction:** use ACP (Agent Client Protocol, the open protocol started by Zed that lets code editors and AI coding agents talk to each other) as an interoperability seam with other editors. Build Infie as a **skills pack + MCP server + ACP agent**, on top of a swappable agent harness (Cline SDK first). Models follow two rules (section 10): Infie and other iSquared agents run on a model iSquared provides in the plan, with a minimum quality bar and an approved list users can upgrade from; Session Agents, the agents that do the actual coding, run on the user's own local models, subscriptions or model routers, and iSquared is not a middleman for them. Code-OSS was one host option considered for the desktop IDE; the stack decision is still open (section 11).
 - **Proposed year-end goal (27 days):** no new product code is required before January 1. The goal is a solid, expert-shaped plan from start to finish. If any building happens, the targets are the collaboration-mode foundation (guided and complete), a draft session completion form schema, and a first skills pack.
-- **Not decided:** legal structure (a North Carolina nonprofit is one option), how the IDE prototype evolves (the stack decision is still open), confirmation of the tentative license map when the core team forms, and funding.
+- **Not decided:** the legal form of the nonprofit (a North Carolina nonprofit corporation is one option; nonprofit status itself is decided), how the IDE prototype evolves (the stack decision is still open), which model Infie runs on by default and where the minimum model bar sits, confirmation of the tentative license map when the core team forms, and funding.
 
 ## 2. Mission and principles
 
@@ -24,34 +25,84 @@ Maintainer: David Grimsley (founder).
 2. Paid users can skip the form and keep work private by default.
 3. Guided mode is Infie's default collaboration mode: she inspects, explains, plans, collects evidence and proposes. Approvals apply by default and in guided mode, so applying a plan, merging, publishing or sharing learning data requires explicit human approval there. Complete mode is the other named mode: she acts within the decisions and permissions the developer has set up. Personality or branding never adds authority.
 4. Nothing is shared without a preview and explicit approval. No raw conversations, secrets, credentials or repository content in shared learning.
-5. Local and hosted AI both supported. No mandatory vendor lock-in.
+5. Local and hosted AI both supported. No mandatory vendor lock-in. Session Agents use the user's own models (local, subscription or a model router); iSquared does not resell or broker those models.
 6. Be honest about what is planned versus shipped.
 7. Open standards over proprietary glue (Agent Skills, MCP, AGENTS.md, ACP).
+8. iSquared is and will always stay a nonprofit. Paid plans, donors and grants exist to keep it running, not to make a profit.
 
 ## 3. What exists today (high level)
 
 - A public, open-source foundation called **MrDJ's Dev Suite (MDS)** (github.com/DavidJGrimsley/mrdj-dev-suite, MPL-2.0). Per its public README it is an Expo-oriented developer tooling foundation with project health checks ("Doctor"), a CLI, onboarding, a project generator, a reusable library, a knowledge package, an MCP server, and agent integrations for VS Code, Codex and Claude Code. Its pull request workflow is deliberately conservative (dry-run by default); we do not claim autonomous merging.
-- A desktop IDE prototype, the primary local surface, with a separate local core service for sessions, agent execution, events and policy. Work is organized as Home, Project, Session, Pull request/review, and Completion/learning. It is an early prototype. Code-OSS was one host option considered; the stack decision is still open (section 11). A small group of invited testers has used it. We are not claiming adoption numbers.
+- A desktop IDE prototype, the primary local surface, with a separate local core service for sessions, agent execution, events and policy. Work is organized as Home, Project, Session, Pull request/review, and Completion/learning. It is an early prototype. Its built-in tutorials (Meet Infie, Project & Session Flow, Widgets & Whatnot, Generate a new project with Jenny, and Import project) show the intended experience, using demo data and simulated sign-ins. Code-OSS was one host option considered; the stack decision is still open (section 11). A small group of invited testers has used it. We are not claiming adoption numbers.
 - A companion app for Meta Quest (VR) has been started. It is not shipped.
-- A planning direction for Infie, the project-management agent, with a small set of cooperating roles. Guided mode and complete mode are her collaboration modes, described in this document at the concept level only.
+- A planning direction for Infie, the project-management agent, with a small set of cooperating roles. MDS also includes an unpublished MDS Coordinator agent skill (mds-coordinator) for Cline, which the founder has used, together with Jam Session skills, to run a makeshift Infie for testing (section 10). Guided mode and complete mode are her collaboration modes, described in this document at the concept level only.
 - A new, mostly empty public GitHub organization (github.com/iSquared-dev) and the domain isquared.dev. Mail and a one-page site are being set up.
 
 Not yet existing: a published Infie, a finished completion-form schema, a skills pack, a funded budget, or a legal entity.
 
 ## 4. Architecture and stack (proposed)
 
-Principle: the desktop IDE is the primary local surface. Infie is a coordinator and a set of skills sitting on open standards, over a swappable harness and swappable models. We do not want to write a new agent harness.
+Principle: the desktop IDE is the primary local surface. Infie is a coordinator and a set of skills sitting on open standards, over a swappable harness. Infie and other iSquared agents run on models that meet an iSquared quality bar; Session Agents run on the user's own models (section 10). We do not want to write a new agent harness.
 
-| Layer | Proposal | Why |
-| --- | --- | --- |
-| Skills format | Agent Skills (SKILL.md folders; name and description frontmatter; short bodies with detail in references) | Open standard now stewarded by the Linux Foundation's Agentic AI Foundation; works across many agents |
-| Tools and data | MCP server (MDS already ships one) | Widest tool compatibility |
-| Repo instructions | AGENTS.md as a short router to docs | Cheap, agent-agnostic |
-| Editor seam | Agent Client Protocol (ACP): ship Infie as an ACP agent so she can run in the desktop IDE and in other editors | Interoperability seam with other editors. The IDE already exists; this is not a decision to postpone having one. Code-OSS was one host option considered; the stack decision is still open |
-| Harness | Cline SDK first, behind a provider-neutral adapter. Prove the adapter with a second harness early (candidates: pi, OpenCode, goose, Hermes Agent over ACP) | Two harnesses is the best test that the adapter really is neutral |
-| Models | Tiered, provider-neutral (see section 10) | Controls cost, avoids lock-in |
-| Memory | Per-project memory as git-versioned Markdown plus a local full-text index; shared learning goes to a separate dataset repository | Portable, inspectable, user-owned |
-| Learning pipeline | Completion form, validate, redact, preview, approve, export (see section 7) | Matches the free-access model and approval rules |
+**Status labels:** **Decided** means the founder has settled it or it already exists in MDS or the prototype. **Tentative** means it is the current direction and could still change. **Candidate** means it is being considered, nothing more. Nothing in these tables is a partnership or endorsement.
+
+**Core standards and agent runtime**
+
+| Package or integration | Role | Status | Why / source |
+| --- | --- | --- | --- |
+| Agent Skills (SKILL.md folders; name and description frontmatter; short bodies with detail in references) | Skills format for Infie, Jenny and Session Agents | Decided | Open standard now stewarded by the Linux Foundation's Agentic AI Foundation; MDS already ships skills in this format |
+| MCP (Model Context Protocol) | Tools and data. MDS already ships an MCP server; the tutorials describe an iSquared MCP and tools that Infie, Session Agents and outside agents all work through | Decided (MDS server exists); iSquared MCP tentative | Widest tool compatibility |
+| AGENTS.md | Repo instructions, as a short router to docs | Tentative | Cheap, agent-agnostic |
+| ACP (Agent Client Protocol, the open protocol started by Zed that lets code editors and AI coding agents talk to each other) | Editor seam: ship Infie as an ACP agent so she can run in the desktop IDE and in other editors | Tentative | The IDE already exists; this is not a decision to postpone having one |
+| Cline SDK (`@cline/sdk`, Apache-2.0) | First agent harness, behind a provider-neutral adapter | Decided (first harness) | Documented direction in the project memory; the adapter keeps it swappable |
+| Second harness: pi, OpenCode, goose, or Hermes Agent over ACP | Proves the adapter really is neutral | Candidate | Two harnesses is the best test of neutrality |
+| MDS Coordinator skill (`mds-coordinator`, for Cline) | Coordination skill for workspaces, worktrees, handoffs and PRs; a starting point for Infie's coordinator skills | Tentative (exists in MDS, manual and unpublished) | Used in the founder's makeshift-Infie tests (section 10) |
+| Jam Session (Jamon Holmgren's multi-agent CLI and its skills) | Patterns for agent panels, contrarian review and worksheets | Candidate | Used in the founder's makeshift-Infie tests. Its repository had no license file when we checked, so we would ask before reusing anything |
+| i² Core | Separate local service for sessions, agent execution, events and policy; coordinates tasks, Sessions and Session Agents | Tentative | Described in the project memory and the prototype tutorial |
+
+**Models (details in section 10)**
+
+| Package or integration | Role | Status | Why / source |
+| --- | --- | --- | --- |
+| iSquared-hosted model for Infie (the tutorial describes an open-weight model plus a decision model, with deterministic actions for UI and project state) | Default brain for Infie and other iSquared agents, included in the plan | Tentative (no model chosen) | Meet Infie tutorial, Models step |
+| Approved model list above a minimum quality bar | Lets users upgrade Infie and Jenny to stronger local or frontier models | Tentative | Meet Infie tutorial: "so long as the model meets the minimum requirements" |
+| User sign-ins for Session Agent models: Claude, ChatGPT, Grok, Gemini, Cline, and local models | Session Agents (the agents that do the coding) run on the user's own models, in any combination | Tentative (simulated in the prototype) | Meet Infie tutorial, Models step |
+| Model routers such as OpenRouter, and similar services | Another way users can supply Session Agent models | Candidate | Founder's Dec 5 review |
+| Open-weight local models (candidates include Qwen, including `qwen3-coder:30b`, which the MDS Coordinator skill recommends for routine coordination; Hermes 4.x; gpt-oss) | Local and offline use; structured JSON for completion forms | Candidate | Licenses and quality to be re-verified |
+
+**Project memory and files**
+
+| Package or integration | Role | Status | Why / source |
+| --- | --- | --- | --- |
+| The project folder (`project/` with info.md, todo.md, style.md and guidelines.md) | Canonical, human-readable project memory that every Session Agent sees; Infie keeps it in sync and free of contradictions | Decided (exists in MDS onboarding and the prototype) | Project & Session Flow tutorial; MDS creates these four files today |
+| i² Workspace (project folder beside a main worktree and one worktree per Session) | Keeps project, Sessions and files organized and light on disk | Decided (in the prototype) | Project & Session Flow tutorial |
+| Obsidian (Markdown note vault) | Possible replacement for, or home of, the project folder, and a base for a shared "second brain" (section 17) | Candidate | Founder's Dec 5 review. The current tutorials still show the `project/` folder, so this needs a design decision |
+| Git-versioned Markdown memory plus a local full-text index (for example SQLite) | Per-project memory; shared learning goes to a separate dataset repository | Tentative (index candidate) | Portable, inspectable, user-owned |
+| Learning pipeline: completion form, validate, redact, preview, approve, export | Feeds the Infinite Intelligence library (section 7) | Decided (form required on the free tier); pipeline design tentative | Matches the free-access model and approval rules |
+
+**Version control, collaboration and backend**
+
+| Package or integration | Role | Status | Why / source |
+| --- | --- | --- | --- |
+| Git and worktrees | Version control; Infie manages a separate worktree per Session | Decided | MDS and the tutorials; Git is the source of truth for branches, commits and pull requests |
+| GitHub | Sign-in, pull requests and review, and GitHub issues flowing into todo.md | Decided (MDS GitHub workflows exist); issue import tentative | Meet Infie and Project & Session Flow tutorials |
+| Perforce and Diversion | Other version control systems Infie works with; Git is optional for users | Candidate | Named in the Meet Infie tutorial |
+| i² Sync and the website | Optional; lets teammates work with the project without Git or the IDE, with the user controlling what is shared | Tentative | Project & Session Flow tutorial |
+| Supabase | Auth and database for iSquared's shared services | Tentative (founder's preferred choice, Dec 5) | No production project created yet |
+| Drizzle, or the Supabase MCP server | Database tooling | Candidate | Founder's Dec 5 review; not chosen |
+
+**App frameworks, tools and surfaces**
+
+| Package or integration | Role | Status | Why / source |
+| --- | --- | --- | --- |
+| Expo and React Native | MDS's foundation; one of Jenny's framework choices | Decided (MDS); Jenny option tentative | Generate a new project tutorial offers Exact and Expo React Native |
+| Exact (Expo's Rust app framework) | Framework used in the demo prototype; one of Jenny's framework choices; one host option for the IDE | Tentative (demo framework); host option open | Very young, described as pre-alpha by its authors |
+| MDS packages: Doctor, CLI, onboarding and project generator, Library, knowledge package, MCP server | The delivered foundation iSquared grows from; the Library widget suggests screens, flows, components and packages that fit a project | Decided (exist in MDS) | MDS public README |
+| Built-in simulators and emulators | Session Agents check their own work; users preview it | Tentative | Project & Session Flow tutorial |
+| Developer environment updates (for example Node.js and Python) and nightly agent-skill updates | Infie keeps the toolchain and skills current, with the user's consent | Tentative | Meet Infie tutorial |
+| Controllers and voice (keyboard and mouse, gamepad, joystick and programmable keypad; voice) | Alternative ways to drive the IDE | Tentative | Meet Infie tutorial; section 16 |
+| Music streaming services | Optional connection for the music widget | Candidate | Meet Infie tutorial |
+| Desktop IDE host: Code-OSS, Exact or Zed | What the desktop IDE is built on | Open (section 11) | The prototype is not built on Code-OSS |
 
 **Roles (concept level):** a coordinator (Infie), session agents that do implementation, an independent read-only verifier that gathers evidence, and optional reviewers or short-lived scouts. The system, not the model, owns roles and permissions.
 
@@ -89,6 +140,8 @@ The IDE prototype organizes work as Home, Project, Session, Pull request/review,
 **Open design problems:** how detailed is too detailed (burden versus value); how to stop people from filling forms with junk to get free access; whether quality of a form affects access; accessibility for people who write less; how to handle minors and personal data; who owns the contributed forms and under what license (tentatively CC BY 4.0 until the core team forms; legal review still expected).
 
 ## 7. Learning pipeline (design only)
+
+This pipeline is one of the ways the Infinite Intelligence library grows. Corrections and lessons go back to iSquared, not into anyone's codebase.
 
 1. Capture locally at session end (drafted by the verifier from diff, tests and worksheet; edited by the user).
 2. Validate against the versioned schema.
@@ -128,15 +181,29 @@ We want to study existing public skill collections and multi-agent patterns for 
 
 ## 10. Models and cost strategy
 
-Goal: keep per-session cost low enough that a free tier is sustainable, without locking users to a vendor.
+Goal: keep the cost iSquared carries low enough that a free tier is sustainable, without locking anyone to a vendor, and without iSquared becoming a middleman for the models that do the coding.
 
-- **Local tier:** an open-weight model that runs on one workstation for offline and free-tier use (candidates with permissive licenses include Qwen, Hermes 4.x, and gpt-oss families). Structured JSON reliability matters for completion forms.
-- **Cheap hosted tier:** a low-cost open-weight model via an API for routine work.
-- **Frontier tier:** proprietary frontier models for hard planning and review only.
-- **Bring your own key:** contributors may plug in their own keys.
-- **Rules:** no single provider is a dependency; re-verify licenses and prices before committing money (they change weekly); read custom licenses before building on them.
+iSquared has two kinds of agents, and each follows its own model rule.
 
-**Questions:** what routing policy works (by task type, by confidence, by cost cap)? How do we measure quality per dollar honestly? Which open models are reliably good at schema-valid JSON and tool calling today?
+**1. Infie and other iSquared agents (such as Jenny)**
+
+- **Default model, included in the plan.** In the prototype's Meet Infie tutorial, Infie explains that she runs on an open-weight model plus a decision model on iSquared's server, included in the user's plan, and that she also has a set of deterministic actions for controlling the UI and project state, so she stays consistent. Which model that will be is not decided.
+- **A minimum bar and an approved list.** iSquared sets a minimum quality bar for each iSquared agent and keeps an approved list of models that meet it. Users can supercharge Infie with a stronger local or frontier model from that list in settings, "so long as the model meets the minimum requirements," as the tutorial puts it. The same rule applies to Jenny and any future iSquared agent.
+- **What we know so far.** The founder has been forcing a makeshift Infie by combining Jam Session skills (Jamon Holmgren's multi-agent tool) with the MDS Coordinator agent skill (`mds-coordinator`). Among the GPT models tested, GPT 6.1 handles the job most of the time. Terra 6.1 and Luna 6 are decent, but each hits walls and makes clear mistakes, Luna more obviously. These are one person's hands-on tests, not benchmarks, so they help set the bar but do not settle it.
+
+**2. Session Agents (the agents that do the actual coding)**
+
+- **Your models, your choice.** Session Agents run on models the user brings: local models, subscriptions the user already has, or model routers such as OpenRouter and similar services. Any combination works. In the prototype, setup offers sign-ins for Claude, ChatGPT, Grok, Gemini and Cline, plus "Use local models," and asks for at least one before continuing.
+- **No middleman.** iSquared will not resell or broker these models. Because of that, the IDE needs at least one local or subscription model to do coding work. That is by design.
+
+**Rules for both**
+
+- No single model provider is a dependency.
+- For local and open-weight use, candidates with permissive licenses include the Qwen, Hermes 4.x and gpt-oss families. The MDS Coordinator skill already recommends `qwen3-coder:30b` for routine coordination. Reliable structured JSON matters for completion forms.
+- Re-verify licenses and prices before committing money (they change weekly), and read custom licenses before building on them.
+- Infie's default model is the main model cost iSquared carries. Completion forms, donors, grants and paid plans help cover it.
+
+**Questions:** what should the minimum bar for Infie and Jenny be, and how do we test models against it in public? Can an open-weight model clear it at a cost a free tier can carry? Which model routers should Session Agents support first? How do we measure quality per dollar honestly? Which open models are reliably good at schema-valid JSON and tool calling today?
 
 ## 11. How the IDE evolves (open)
 
@@ -159,15 +226,16 @@ The leading idea is to use ACP as an interoperability seam with other editors, s
 - **Phase 2, proposed February to March 2027: prove the seams.** Infie as an MCP server and ACP agent. Run the Cline SDK harness plus a second harness behind the adapter. First end-to-end guided session on a real project. First bridge demo with a personal AI assistant.
 - **Phase 3, proposed Spring 2027: closed beta.** Small group of testers, completion form v1, local redaction and preview flow, first learning-data review process.
 - **Phase 4, proposed mid-2027: public beta.** Free tier with completion forms, paid-private option design, documentation and accessibility work. Depends on funding and legal review.
-- **Phase 5, later: sustainability and governance.** Hosting, support and managed services (only if consistent with the mission), formal governance.
+- **Phase 5, later: sustainability and governance.** Hosting, support and managed services (only if consistent with the mission and the nonprofit), formal governance.
 
 Each phase has an exit review with outside feedback before the next begins.
 
 ## 13. Governance and organization
 
-- **Today:** an independent open-source project led by its founder. Not a legal entity. No tax-exempt status. We are not claiming to be a nonprofit.
-- **Under evaluation, undecided:** (a) stay an independent open-source project; (b) join a fiscal sponsor so we can accept donations and grants early; (c) form a North Carolina nonprofit corporation and later seek federal 501(c)(3) recognition. Incorporation is not the same as tax exemption, and these routes have different costs, filings, board duties and limits on private benefit. We plan to verify with primary sources and a qualified professional before choosing.
-- **Open questions:** what a minimum viable advisory board looks like; how contributors' work, the dataset and trademarks are owned; how commercial services would fit with public-benefit goals; what conflict-of-interest rules we need from day one.
+- **Settled:** iSquared is 100% planned to be a nonprofit, and it will always stay a nonprofit. This is not up for debate; only the legal route to get there is.
+- **Today:** an independent open-source project led by its founder. Not yet a legal entity. No tax-exempt status yet. Until the legal step is done, we do not claim to be a registered nonprofit.
+- **Under evaluation (the route, not the destination):** (a) join a fiscal sponsor first so we can accept donations and grants early; (b) form a North Carolina nonprofit corporation and later seek federal 501(c)(3) recognition; or both, in that order. Staying an independent open-source project is only the interim state until one of these is done. Incorporation is not the same as tax exemption, and these routes have different costs, filings, board duties and limits on private benefit. We plan to verify with primary sources and a qualified professional before choosing.
+- **Open questions:** what a minimum viable advisory board looks like; how contributors' work, the dataset and trademarks are owned; how optional paid services would fit inside a nonprofit; what conflict-of-interest rules we need from day one.
 - **Licensing (tentative until the core team forms):** the existing MDS repository is MPL-2.0. New organization repositories use Apache-2.0 (patent grant, common for agent tooling). The shared learning / knowledge dataset is tentatively CC BY 4.0. These choices can be revisited when the core team is in place.
 
 ## 14. Funding needs
@@ -184,7 +252,7 @@ Programs we are exploring as possible targets (**none applied for, nothing award
 - Dependence on fast-moving young projects (Exact, newer editors, harnesses). Mitigation: neutral adapters, standards.
 - Perverse incentives in the free tier (junk forms, privacy leakage). Mitigation: validation, redaction, preview, humans in the loop.
 - Legal and privacy: learning data, consent, minors. Mitigation: legal review before any dataset is published.
-- Cost: model spend outrunning funding. Mitigation: tiers, local models, caps.
+- Cost: the spend on Infie's default model outrunning funding. Mitigation: a low-cost default model that still meets the bar, users supplying their own models for Session Agents, local models, caps.
 - Prompt injection and permission abuse across tools and bridges. Mitigation: Guided mode, least privilege, audit logs.
 - Credibility: a new, unproven project. Mitigation: honesty about status, public plan, small shippable steps.
 
@@ -192,15 +260,16 @@ Programs we are exploring as possible targets (**none applied for, nothing award
 
 These items are planned for later work. They are not in the current phases and are not scheduled.
 
-- **Jenny and Exact:** Jenny helps you decide what framework a new project will use. Exact is the framework used in the demo prototype.
+- **Jenny and Exact:** Jenny helps you decide what framework a new project will use. In the prototype she suggests Exact or Expo React Native. Exact is the framework used in the demo prototype. Jenny follows the same model rule as Infie (section 10).
 - **Learning and play:** levels, tutorials and games as IDE widgets; a games SDK; and a marketplace.
 - **Alternative input:** the IDE and Infie should also be usable in a controller-only mode and a voice-only mode.
+- **Shared sessions for teams (idea, Dec 5):** teammates could share sessions, and the agents working in them. Example: Johnny is working on Session X and goes AFK; Simon joins Session X from his own computer, tests the changes, and marks the human-testing step done for Johnny. This needs a team setup (a shared workspace, roles, joining or handing off a live session, and presence) and more detailed task tracking (who did each step, and who did the human testing). The founder's view: it would "TOTALLY be worth it." Not designed or scheduled.
 
 ## 17. Additional public features (ideas)
 
 As a public-benefit effort dedicated to sharing AI knowledge, iSquared could host public features beyond the IDE. One early idea is a shared AI memory / "second brain" hub, where developers and AI users keep structured knowledge (decisions, notes, project context) in open formats such as Markdown note vaults, so agents across tools (for example Claude, Grok, Cursor, and Infie) can use the same context without constant re-explaining, and so the user owns and controls their data.
 
-- This could build on Markdown-based note apps such as Obsidian.
+- This could build on Markdown-based note apps such as Obsidian, which is also a candidate replacement for the project folder (section 4).
 - Status: idea only. Not designed or scheduled.
 - Feedback is welcome, including whether this kind of public feature would be useful.
 
@@ -233,7 +302,7 @@ Any result would be clearly labeled as coming from quantum hardware, a simulator
 3. What belongs in a first skills pack, and what should be left out?
 4. Where should the permission and policy logic live?
 5. How should the bridge between personal AI assistants and Infie be modeled (MCP only, or agent-to-agent too)?
-6. What is a defensible model routing policy?
+6. What is a defensible minimum model bar for Infie and other iSquared agents, and how should it be tested?
 7. Which legal and governance route fits a project like this?
 8. How do we measure public benefit and learning outcomes honestly?
 
@@ -273,7 +342,7 @@ Please answer only the parts you know. Short answers are very welcome.
 
 **Models and cost**
 
-- What routing policy and which open models do you trust for tool calling and structured JSON today?
+- How would you set and test a minimum model bar for a coordinating agent like Infie? Which open models do you trust for tool calling and structured JSON today? Which model routers should Session Agents support first?
 
 **IDE evolution**
 
