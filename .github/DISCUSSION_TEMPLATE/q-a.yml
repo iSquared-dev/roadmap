@@ -1,0 +1,31 @@
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask a question about the plan. If a later reply settles it, you or a maintainer can mark that reply as the answer.
+
+        The draft is [PLAN.md](https://github.com/iSquared-dev/roadmap/blob/main/PLAN.md). Short questions are welcome.
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: Optional. Section number and heading, if the question is about a specific part of PLAN.md.
+      placeholder: "9. Bridge between personal AI assistants and Infie"
+    validations:
+      required: false
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do you want clarified? Quote the sentence if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Your background
+      description: Optional. What experience sits behind the question? Also useful if you already checked a section and it did not answer you.
+    validations:
+      required: false
