@@ -56,7 +56,7 @@ The working draft is [PLAN.md](PLAN.md).
 14. [Funding needs](PLAN.md#14-funding-needs)
 15. [Risks](PLAN.md#15-risks)
 16. [Later](PLAN.md#16-later)
-17. [Additional public features (ideas)](PLAN.md#17-additional-public-features-ideas)
+17. [Additional public features](PLAN.md#17-additional-public-features), including i² Memory
 18. [Research directions (ideas)](PLAN.md#18-research-directions-ideas)
 19. [Open questions](PLAN.md#19-open-questions)
 20. [What feedback we want](PLAN.md#20-what-feedback-we-want)
