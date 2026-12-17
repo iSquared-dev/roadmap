@@ -62,6 +62,10 @@ The working draft is [PLAN.md](PLAN.md).
 20. [What feedback we want](PLAN.md#20-what-feedback-we-want)
 21. [How to respond](PLAN.md#21-how-to-respond)
 
+## Support i²
+
+You can support i² on [Ko-fi](https://ko-fi.com/isquared). i² is an independent open-source project. It is not a 501(c)(3) organization, so contributions are not tax-deductible.
+
 ## License
 
 This repository is licensed under the [Apache License 2.0](LICENSE). Licensing is tentative until the core team forms: new organization repositories use Apache-2.0, the existing MrDJ's Dev Suite repository is MPL-2.0, and the shared learning / knowledge dataset is tentatively CC BY 4.0.
