@@ -12,8 +12,9 @@ Maintainer: David Grimsley (founder).
 - **Infinite Intelligence** is a curated library of knowledge and agent skills that grows over time. It grows by taking knowledge others shared freely, applying it, and packaging it for others to use, and by learning from the people who use iSquared. The session completion form and the shared learning pipeline are the main way users add to it: what Infie and the Session Agents got right or wrong goes back to the library, not into anyone's codebase. Users can also submit tutorials, widgets and games to it.
 - **The free-access model:** useful free access for open-source contributors is paid for with a structured **session completion form** at the end of each session. On the free tier, that form is required. The requirement is enforced by a limited number of free sessions. An optional auto-submit setting can send the form with little interruption, so it barely gets in the user's way. Paid users may skip the form and keep their work private by default. Any shared learning payload is previewed and explicitly approved by the user first. Raw conversations, secrets, credentials and repository contents never go into shared learning. Pricing and feature lists shown in the IDE prototype are placeholders, not a final offering.
 - **Proposed technical direction:** use ACP (Agent Client Protocol, the open protocol started by Zed that lets code editors and AI coding agents talk to each other) as an interoperability seam with other editors. Build Infie as a **skills pack + MCP server + ACP agent**, on top of a swappable agent harness (Cline SDK first). Models follow two rules (section 10): Infie and other iSquared agents run on a model iSquared provides in the plan, with a minimum quality bar and an approved list users can upgrade from; Session Agents, the agents that do the actual coding, run on the user's own local models, subscriptions or model routers, and iSquared is not a middleman for them. Code-OSS was one host option considered for the desktop IDE; the stack decision is still open (section 11).
+- **i² Memory (Dec 14, 2026):** i² will host user memory and project memory free for everyone. Notes are plain Markdown that also opens in Obsidian. i² does not bundle or build on the Obsidian app. It is usable from the i² IDE and from other coding agents through a connector, plus a generated AGENTS.md. It grows out of the second-brain idea in section 17. A paid sharing and teams layer is a suggestion. The protocol is an open decision. Proposed milestones start in early January 2027 (sections 12 and 17).
 - **Proposed year-end goal (27 days):** no new product code is required before January 1. The goal is a solid, expert-shaped plan from start to finish. If any building happens, the targets are the collaboration-mode foundation (guided and complete), a draft session completion form schema, and a first skills pack.
-- **Not decided:** the legal form of the nonprofit (a North Carolina nonprofit corporation is one option; nonprofit status itself is decided), how the IDE prototype evolves (the stack decision is still open), which model Infie runs on by default and where the minimum model bar sits, confirmation of the tentative license map when the core team forms, and funding.
+- **Not decided:** the legal form of the nonprofit (a North Carolina nonprofit corporation is one option; nonprofit status itself is decided), how the IDE prototype evolves (the stack decision is still open), which model Infie runs on by default and where the minimum model bar sits, confirmation of the tentative license map when the core team forms, funding, and the i² Memory protocol (section 17).
 
 ## 2. Mission and principles
 
@@ -38,7 +39,7 @@ Maintainer: David Grimsley (founder).
 - A planning direction for Infie, the project-management agent, with a small set of cooperating roles. MDS also includes an unpublished MDS Coordinator agent skill (mds-coordinator) for Cline, which the founder has used, together with Jam Session skills, to run a makeshift Infie for testing (section 10). Guided mode and complete mode are her collaboration modes, described in this document at the concept level only.
 - A new, mostly empty public GitHub organization (github.com/iSquared-dev) and the domain isquared.dev. Mail and a one-page site are being set up.
 
-Not yet existing: a published Infie, a finished completion-form schema, a skills pack, a funded budget, or a legal entity.
+Not yet existing: a published Infie, a finished completion-form schema, a skills pack, a funded budget, a legal entity, or hosted i² Memory.
 
 ## 4. Architecture and stack (proposed)
 
@@ -52,7 +53,7 @@ Principle: the desktop IDE is the primary local surface. Infie is a coordinator 
 | --- | --- | --- | --- |
 | Agent Skills (SKILL.md folders; name and description frontmatter; short bodies with detail in references) | Skills format for Infie, Jenny and Session Agents | Decided | Open standard now stewarded by the Linux Foundation's Agentic AI Foundation; MDS already ships skills in this format |
 | MCP (Model Context Protocol) | Tools and data. MDS already ships an MCP server; the tutorials describe an iSquared MCP and tools that Infie, Session Agents and outside agents all work through | Decided (MDS server exists); iSquared MCP tentative | Widest tool compatibility |
-| AGENTS.md | Repo instructions, as a short router to docs | Tentative | Cheap, agent-agnostic |
+| AGENTS.md | Repo instructions, as a short router to docs. i² Memory includes a generated AGENTS.md (section 17) | Tentative | Cheap, agent-agnostic |
 | ACP (Agent Client Protocol, the open protocol started by Zed that lets code editors and AI coding agents talk to each other) | Editor seam: ship Infie as an ACP agent so she can run in the desktop IDE and in other editors | Tentative | The IDE already exists; this is not a decision to postpone having one |
 | Cline SDK (`@cline/sdk`, Apache-2.0) | First agent harness, behind a provider-neutral adapter | Decided (first harness) | Documented direction in the project memory; the adapter keeps it swappable |
 | Second harness: pi, OpenCode, goose, or Hermes Agent over ACP | Proves the adapter really is neutral | Candidate | Two harnesses is the best test of neutrality |
@@ -74,10 +75,10 @@ Principle: the desktop IDE is the primary local surface. Infie is a coordinator 
 
 | Package or integration | Role | Status | Why / source |
 | --- | --- | --- | --- |
-| The project folder (`project/` with info.md, todo.md, style.md and guidelines.md) | Canonical, human-readable project memory that every Session Agent sees; Infie keeps it in sync and free of contradictions | Decided (exists in MDS onboarding and the prototype) | Project & Session Flow tutorial; MDS creates these four files today |
+| The project folder (`project/` with info.md, todo.md, style.md and guidelines.md) | Canonical, human-readable project memory that every Session Agent sees; Infie keeps it in sync and free of contradictions. Hosted project memory uses this concept (section 17) | Decided (exists in MDS onboarding and the prototype) | Project & Session Flow tutorial; MDS creates these four files today |
 | i² Workspace (project folder beside a main worktree and one worktree per Session) | Keeps project, Sessions and files organized and light on disk | Decided (in the prototype) | Project & Session Flow tutorial |
-| Obsidian (Markdown note vault) | Possible replacement for, or home of, the project folder, and a base for a shared "second brain" (section 17) | Candidate | Founder's Dec 5 review. The current tutorials still show the `project/` folder, so this needs a design decision |
-| Git-versioned Markdown memory plus a local full-text index (for example SQLite) | Per-project memory; shared learning goes to a separate dataset repository | Tentative (index candidate) | Portable, inspectable, user-owned |
+| Plain Markdown notes (Obsidian-compatible) | File format for hosted user memory and project memory (section 17). The files also open in Obsidian. i² does not bundle or build on the Obsidian app | Decided (Dec 14, 2026) | Grows out of the second-brain idea. The Dec 5 review named the Obsidian app as a candidate home for the project folder |
+| Git-versioned Markdown memory plus a local full-text index (for example SQLite) | Per-project memory on the user's machine; shared learning goes to a separate dataset repository | Tentative (index candidate) | Portable, inspectable, user-owned. Hosted i² Memory is a separate decision (section 17); its versioning is part of the open protocol question |
 | Learning pipeline: completion form, validate, redact, preview, approve, export | Feeds the Infinite Intelligence library (section 7) | Decided (form required on the free tier); pipeline design tentative | Matches the free-access model and approval rules |
 
 **Version control, collaboration and backend**
@@ -227,6 +228,7 @@ The leading idea is to use ACP as an interoperability seam with other editors, s
 - **Phase 3, proposed Spring 2027: closed beta.** Small group of testers, completion form v1, local redaction and preview flow, first learning-data review process.
 - **Phase 4, proposed mid-2027: public beta.** Free tier with completion forms, paid-private option design, documentation and accessibility work. Depends on funding and legal review.
 - **Phase 5, later: sustainability and governance.** Hosting, support and managed services (only if consistent with the mission and the nonprofit), formal governance.
+- **i² Memory milestones (section 17), proposed:** Early January 2027, a dedicated VPS for i² (IONOS, similar to the founder's current one), kept separate from the founder's existing shared server that runs mail and websites. Right after that VPS is set up, a memory beta. The protocol decision is still open and has to be made before or during the beta.
 
 Each phase has an exit review with outside feedback before the next begins.
 
@@ -241,6 +243,8 @@ Each phase has an exit review with outside feedback before the next begins.
 ## 14. Funding needs
 
 We need help in three forms: **AI tokens and model credits**, **developer and infrastructure credits** (hosting, CI, storage, GPU for demos), and **real money** (a small budget for development, security and privacy review, accessibility, documentation, legal review and administration). A prior internal draft grant request in the low thousands of dollars, spread over about four months, is not an awarded budget.
+
+Section 17 suggests, and does not decide, that free hosted memory would be funded by a paid sharing and teams layer tied to IDE subscriptions, plus donations (Ko-fi), grants, and sponsor credits, with fair-use limits and abuse protection.
 
 Programs we are exploring as possible targets (**none applied for, nothing awarded, eligibility to be re-verified**): open-source grants from agent and coding-tool companies, fiscal sponsorship, programs offering API or cloud credits to open-source projects, and small technology microgrants. Most of these want a public, licensed repository first, which is one reason the first repository exists.
 
@@ -263,15 +267,28 @@ These items are planned for later work. They are not in the current phases and a
 - **Jenny and Exact:** Jenny helps you decide what framework a new project will use. In the prototype she suggests Exact or Expo React Native. Exact is the framework used in the demo prototype. Jenny follows the same model rule as Infie (section 10).
 - **Learning and play:** levels, tutorials and games as IDE widgets; a games SDK; and a marketplace.
 - **Alternative input:** the IDE and Infie should also be usable in a controller-only mode and a voice-only mode.
-- **Shared sessions for teams (idea, Dec 5):** teammates could share sessions, and the agents working in them. Example: Johnny is working on Session X and goes AFK; Simon joins Session X from his own computer, tests the changes, and marks the human-testing step done for Johnny. This needs a team setup (a shared workspace, roles, joining or handing off a live session, and presence) and more detailed task tracking (who did each step, and who did the human testing). The founder's view: it would "TOTALLY be worth it." Not designed or scheduled.
+- **Shared sessions for teams (idea, Dec 5):** teammates could share sessions, and the agents working in them. Example: Johnny is working on Session X and goes AFK; Simon joins Session X from his own computer, tests the changes, and marks the human-testing step done for Johnny. This needs a team setup (a shared workspace, roles, joining or handing off a live session, and presence) and more detailed task tracking (who did each step, and who did the human testing). The founder's view: it would "TOTALLY be worth it." Not designed or scheduled. Section 17 has a separate suggestion, not a decision, for memory sharing and work-team roles as a paid layer.
 
-## 17. Additional public features (ideas)
+## 17. Additional public features
 
-As a public-benefit effort dedicated to sharing AI knowledge, iSquared could host public features beyond the IDE. One early idea is a shared AI memory / "second brain" hub, where developers and AI users keep structured knowledge (decisions, notes, project context) in open formats such as Markdown note vaults, so agents across tools (for example Claude, Grok, Cursor, and Infie) can use the same context without constant re-explaining, and so the user owns and controls their data.
+As a public-benefit effort dedicated to sharing AI knowledge, i² could host public features beyond the IDE. Plan v0.1 included one early idea: a shared AI memory / "second brain" hub, where developers and AI users keep structured knowledge (decisions, notes, project context) in open formats such as Markdown note vaults, so agents across tools (for example Claude, Grok, Cursor, and Infie) can use the same context without constant re-explaining, and so the user owns and controls their data. i² Memory grows out of that idea.
 
-- This could build on Markdown-based note apps such as Obsidian, which is also a candidate replacement for the project folder (section 4).
-- Status: idea only. Not designed or scheduled.
-- Feedback is welcome, including whether this kind of public feature would be useful.
+**i² Memory: free hosted user and project memory for everyone.** (Dec 14, 2026)
+
+- **Decided:** i² will host both user memory and project memory, free for everyone. User memory is personal, like ChatGPT's memory. Project memory is the i² project folder concept (section 4). The session completion form (section 1) is the free tier for IDE sessions.
+- **Decided:** Notes are stored as plain Markdown that also opens in Obsidian. These are Obsidian-compatible files. i² does not bundle or build on the Obsidian app.
+- **Decided:** It is usable from the i² IDE and from other coding agents (Cursor, Claude Code, and ChatGPT) through a connector, plus a generated AGENTS.md.
+- **Suggested, not decided:** sharing and work teams, with workspace, project, and member roles, as the paid layer tied to IDE subscriptions. In that suggestion, free memory is funded by the paid layer plus donations (Ko-fi), grants, and sponsor credits, with fair-use limits and abuse protection.
+- **Open:** the protocol is not decided. Either (a) build on MCP and publish a thin open spec on top of it, the working name being i² Memory Profile (note format, scopes, versioning, sync feed), or (b) define a new protocol.
+- **Hosting:** a dedicated i² VPS, kept separate from the founder's existing shared server that runs mail and websites. Getting that VPS is a milestone below.
+
+**Proposed milestones** (see also section 12):
+
+1. **Early January 2027:** get a dedicated VPS for i² (IONOS, similar to the founder's current one).
+2. **Right after that VPS is set up:** launch a memory beta.
+3. **Before or during the beta:** make the protocol decision above. It is still open.
+
+Feedback is welcome, including on the open protocol choice.
 
 ## 18. Research directions (ideas)
 
@@ -305,6 +322,7 @@ Any result would be clearly labeled as coming from quantum hardware, a simulator
 6. What is a defensible minimum model bar for Infie and other iSquared agents, and how should it be tested?
 7. Which legal and governance route fits a project like this?
 8. How do we measure public benefit and learning outcomes honestly?
+9. i² Memory (section 17) still has an open protocol choice. Should that protocol build on MCP, with a thin open spec on top (working name i² Memory Profile: note format, scopes, versioning, sync feed), or should it be a new protocol?
 
 ## 20. What feedback we want
 
@@ -335,6 +353,11 @@ Please answer only the parts you know. Short answers are very welcome.
 **Skills pack**
 
 - Which first five skills would you build? Any public skills or patterns we should study (with licenses we can respect)?
+
+**i² Memory**
+
+- Is free hosted user memory and project memory, as plain Markdown, a useful public feature to grow out of the second-brain idea?
+- For the open protocol choice, would you build on MCP with a thin spec (i² Memory Profile), or define a new protocol?
 
 **Personal AI assistants and Infie**
 
