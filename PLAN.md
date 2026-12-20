@@ -76,7 +76,7 @@ Principle: the desktop IDE is the primary local surface. Infie is a coordinator 
 | Package or integration | Role | Status | Why / source |
 | --- | --- | --- | --- |
 | The project folder (`project/` with info.md, todo.md, style.md and guidelines.md) | Canonical, human-readable project memory that every Session Agent sees; Infie keeps it in sync and free of contradictions. Hosted project memory uses this concept (section 17) | Decided (exists in MDS onboarding and the prototype) | Project & Session Flow tutorial; MDS creates these four files today |
-| i² Workspace (project folder beside a main worktree and one worktree per Session) | Keeps project, Sessions and files organized and light on disk | Decided (in the prototype) | Project & Session Flow tutorial |
+| i² Workspace (project folder beside a main line and isolated local workspace(s) per Session, e.g., Git worktrees, Perforce/Diversion workspaces) | Keeps project, Sessions and files organized and light on disk | Decided (in the prototype); layout RFC open | Project & Session Flow tutorial; Discussion #8 |
 | Plain Markdown notes (Obsidian-compatible) | File format for hosted user memory and project memory (section 17). The files also open in Obsidian. i² does not bundle or build on the Obsidian app | Decided (Dec 14, 2026) | Grows out of the second-brain idea. The Dec 5 review named the Obsidian app as a candidate home for the project folder |
 | Git-versioned Markdown memory plus a local full-text index (for example SQLite) | Per-project memory on the user's machine; shared learning goes to a separate dataset repository | Tentative (index candidate) | Portable, inspectable, user-owned. Hosted i² Memory is a separate decision (section 17); its versioning is part of the open protocol question |
 | Learning pipeline: completion form, validate, redact, preview, approve, export | Feeds the Infinite Intelligence library (section 7) | Decided (form required on the free tier); pipeline design tentative | Matches the free-access model and approval rules |
@@ -85,7 +85,7 @@ Principle: the desktop IDE is the primary local surface. Infie is a coordinator 
 
 | Package or integration | Role | Status | Why / source |
 | --- | --- | --- | --- |
-| Git and worktrees | Version control; Infie manages a separate worktree per Session | Decided | MDS and the tutorials; Git is the source of truth for branches, commits and pull requests |
+| Git (and worktrees) | Version control; Infie manages isolated local workspace(s) per Session (Git worktrees when using Git; see Perforce/Diversion below) | Decided (for Git users) | MDS and the tutorials; Git is optional—other VCS backends are candidates |
 | GitHub | Sign-in, pull requests and review, and GitHub issues flowing into todo.md | Decided (MDS GitHub workflows exist); issue import tentative | Meet Infie and Project & Session Flow tutorials |
 | Perforce and Diversion | Other version control systems Infie works with; Git is optional for users | Candidate | Named in the Meet Infie tutorial |
 | i² Sync and the website | Optional; lets teammates work with the project without Git or the IDE, with the user controlling what is shared | Tentative | Project & Session Flow tutorial |
@@ -125,6 +125,8 @@ Approvals apply by default and in guided mode. In complete mode, with the right 
 ## 6. Session lifecycle and the session completion form
 
 The IDE prototype organizes work as Home, Project, Session, Pull request/review, and Completion/learning. A merged pull request alone is not "completion"; the completion form closes the loop.
+
+**Sessions and isolated workspaces (tentative):** Every i² Session gets at least one isolated local workspace (for example a Git worktree, a Perforce client workspace/stream, a Diversion workspace, or an equivalent VCS checkout), separated from the main line, with support for multiple parallel workspaces inside one Session when the work splits across subtasks. Multi-repo features share a Session across the participating i² projects. Infie owns workspace reconciliation and local cleanup once a Session closes. The local folder layout, including path-length tradeoffs on Windows and with Unreal Engine, is an open RFC: [RFC: Sessions, isolated workspaces (Git worktrees / Perforce / Diversion), and local folder layout](https://github.com/iSquared-dev/roadmap/discussions/8).
 
 **Session completion form: what we think it should capture (draft, to be a versioned JSON Schema):**
 
