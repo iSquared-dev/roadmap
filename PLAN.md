@@ -126,6 +126,8 @@ Approvals apply by default and in guided mode. In complete mode, with the right 
 
 The IDE prototype organizes work as Home, Project, Session, Pull request/review, and Completion/learning. A merged pull request alone is not "completion"; the completion form closes the loop.
 
+**Sessions and isolated workspaces (tentative):** Every i² Session gets at least one isolated local workspace (for example a Git worktree, a Perforce client workspace/stream, a Diversion workspace, or an equivalent VCS checkout), separated from the main line, with support for multiple parallel workspaces inside one Session when the work splits across subtasks. Multi-repo features share a Session across the participating i² projects. Infie owns workspace reconciliation and local cleanup once a Session closes. The local folder layout, including path-length tradeoffs on Windows and with Unreal Engine, is an open RFC: [RFC: Sessions, isolated workspaces (Git worktrees / Perforce / Diversion), and local folder layout](https://github.com/iSquared-dev/roadmap/discussions/8).
+
 **Session completion form: what we think it should capture (draft, to be a versioned JSON Schema):**
 
 - Goal of the session in one or two sentences, and whether it was met.
